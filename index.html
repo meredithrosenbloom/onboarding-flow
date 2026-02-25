@@ -34,6 +34,7 @@ body{font-family:var(--fb);background:var(--bg);color:var(--text);overflow-x:hid
 .sc.on>*:nth-child(5){animation-delay:.3s}
 .sc.on>*:nth-child(6){animation-delay:.36s}
 .sc.on>*:nth-child(7){animation-delay:.42s}
+.sc.on>*:nth-child(8){animation-delay:.48s}
 @keyframes ch-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 
 /* STAGGERED OPTIONS */
@@ -88,6 +89,25 @@ body{font-family:var(--fb);background:var(--bg);color:var(--text);overflow-x:hid
 .app-icon img,.app-icon svg{width:100%;height:100%;display:block}
 .app-name{font-family:var(--ff);font-size:24px;font-weight:500;margin-bottom:8px;color:#fff}
 .app-desc{font-family:var(--fb);font-size:15px;color:var(--muted);line-height:1.65;max-width:360px;margin:0 auto 24px}
+
+/* APP SCREENSHOT PLACEHOLDER */
+.app-screen{width:200px;height:340px;margin:0 auto 24px;background:var(--bg-card);border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:16px 14px;position:relative;overflow:hidden}
+.app-screen::before{content:'';position:absolute;top:8px;left:50%;transform:translateX(-50%);width:60px;height:4px;background:rgba(255,255,255,.08);border-radius:4px}
+.app-screen-row{height:10px;border-radius:5px;margin-bottom:10px;opacity:.6}
+.app-screen-block{border-radius:12px;margin-bottom:12px;opacity:.4}
+.app-screen-circle{border-radius:50%;margin:0 auto 12px;opacity:.5}
+
+/* RECOMMENDED BADGE */
+.rec-badge{display:inline-flex;align-items:center;gap:5px;padding:5px 14px;border-radius:50px;background:rgba(94,185,31,.1);border:1px solid rgba(94,185,31,.2);font-family:var(--fb);font-size:11px;font-weight:600;color:var(--green);letter-spacing:.03em;text-transform:uppercase;margin-bottom:16px;opacity:0;height:0;overflow:hidden;transition:all .3s var(--e)}
+.rec-badge.show{opacity:1;height:auto;padding:5px 14px;margin-bottom:16px}
+
+/* VALUE PROP APPS ROW */
+.vp-apps{display:flex;gap:20px;justify-content:center;margin-bottom:28px;width:100%}
+.vp-app{text-align:center;flex:1;max-width:120px}
+.vp-app .app-icon{width:64px;height:64px;margin:0 auto 10px}
+.vp-app-name{font-family:var(--ff);font-size:16px;font-weight:500;color:#fff;margin-bottom:2px}
+.vp-app-tag{font-family:var(--fb);font-size:12px;color:var(--muted)}
+.vp-divider{width:100%;height:1px;background:rgba(255,255,255,.06);margin-bottom:24px}
 
 /* ANIMATED RING STAT */
 .ring-stat{position:relative;width:110px;height:110px;margin:0 auto 16px}
@@ -163,16 +183,13 @@ body{font-family:var(--fb);background:var(--bg);color:var(--text);overflow-x:hid
 /* GIFT BOX */
 .gift-wrap{width:100%;max-width:320px;margin:0 auto 28px;text-align:center}
 .gift-label{font-family:var(--fb);font-size:13px;color:var(--muted);margin-bottom:16px;letter-spacing:.06em;text-transform:uppercase;font-weight:500}
-.gift-box{position:relative;width:160px;height:140px;margin:0 auto;cursor:pointer;transition:transform .3s var(--e)}
-.gift-box:hover:not(.opened){transform:scale(1.04)}
-.gift-base{position:absolute;bottom:0;left:20px;right:20px;height:80px;background:linear-gradient(135deg,#1e3a5f,#162d4a);border-radius:12px;border:2px solid rgba(43,160,255,.2);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.gift-ribbon-v{position:absolute;left:50%;width:16px;margin-left:-8px;top:0;bottom:0;background:rgba(43,160,255,.2)}
-.gift-ribbon-h{position:absolute;top:50%;height:16px;margin-top:-8px;left:0;right:0;background:rgba(43,160,255,.2)}
-.gift-lid{position:absolute;top:0;left:10px;right:10px;height:40px;background:linear-gradient(135deg,#244c73,#1b3d5e);border-radius:10px 10px 0 0;border:2px solid rgba(43,160,255,.25);border-bottom:none;transition:all .6s var(--e);display:flex;align-items:center;justify-content:center;z-index:2}
-.gift-lid-ribbon{width:36px;height:36px;border-radius:50%;background:rgba(43,160,255,.3);border:2px solid rgba(43,160,255,.4)}
-.gift-box.opened .gift-lid{transform:translateY(-30px) rotateX(40deg) scale(.9);opacity:0}
-.gift-code{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .4s var(--e) .3s}
-.gift-box.opened .gift-code{opacity:1}
+.gift-box{position:relative;width:140px;height:140px;margin:0 auto;cursor:pointer;transition:transform .4s var(--e)}
+.gift-box:hover:not(.opened){transform:scale(1.06)}
+.gift-box svg{width:100%;height:100%;transition:all .5s var(--e)}
+.gift-box .gift-closed{transition:all .5s var(--e)}
+.gift-box.opened .gift-closed{opacity:0;transform:scale(.8)}
+.gift-box .gift-open-content{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .4s var(--e) .3s}
+.gift-box.opened .gift-open-content{opacity:1}
 .gift-code-text{font-family:var(--ff);font-size:28px;font-weight:700;color:var(--yellow);text-shadow:0 0 20px rgba(242,212,39,.3)}
 .gift-tap{font-family:var(--fb);font-size:13px;color:var(--dim);margin-top:16px;transition:all .3s var(--e)}
 .gift-tap.revealed{color:var(--green);font-weight:500}
@@ -250,6 +267,10 @@ body{font-family:var(--fb);background:var(--bg);color:var(--text);overflow-x:hid
   .ring-stat{width:96px;height:96px}
   .ring-num{font-size:24px}
   .ring-label{font-size:12px}
+  .app-screen{width:170px;height:290px}
+  .vp-apps{gap:12px}
+  .vp-app .app-icon{width:52px;height:52px}
+  .vp-app-name{font-size:14px}
 }
 </style>
 </head>
@@ -263,18 +284,18 @@ body{font-family:var(--fb);background:var(--bg);color:var(--text);overflow-x:hid
         <g clip-path="url(#lc)"><path d="M43.62 41.13c11.34 0 20.53-9.19 20.53-20.53S54.96.07 43.62.07 23.09 9.26 23.09 20.6s9.19 20.53 20.53 20.53Z" fill="#73D4DA"/><path d="M20.53 75c11.34 0 20.53-9.19 20.53-20.53S31.87 33.94 20.53 33.94 0 43.13 0 54.47 9.19 75 20.53 75Z" fill="#FC97B8"/><path d="M20.53 116.06c11.34 0 20.53-9.19 20.53-20.53S31.87 75 20.53 75 0 84.19 0 95.53s9.19 20.53 20.53 20.53Z" fill="#2BA0FF"/><path d="M43.62 149.93c11.34 0 20.53-9.19 20.53-20.53s-9.19-20.53-20.53-20.53-20.53 9.19-20.53 20.53 9.19 20.53 20.53 20.53Z" fill="#C95710"/><path d="M92.38 41.13c11.34 0 20.53-9.19 20.53-20.53S103.72.07 92.38.07 71.85 9.26 71.85 20.6s9.19 20.53 20.53 20.53Z" fill="#E3E70E"/><path d="M115.47 75c11.34 0 20.53-9.19 20.53-20.53s-9.19-20.53-20.53-20.53S94.94 43.13 94.94 54.47 104.13 75 115.47 75Z" fill="#C95710"/><path d="M115.47 116.06c11.34 0 20.53-9.19 20.53-20.53S126.81 75 115.47 75s-20.53 9.19-20.53 20.53 9.19 20.53 20.53 20.53Z" fill="#2BA0FF"/><path d="M92.38 149.93c11.34 0 20.53-9.19 20.53-20.53s-9.19-20.53-20.53-20.53-20.53 9.19-20.53 20.53 9.19 20.53 20.53 20.53Z" fill="#5EB91F"/></g><path d="M241.24 118V32.2h25.68l20.04 53.4 19.8-53.4h25.2V118h-19.32V57.76L288.88 118h-6.36l-23.88-60.24V118h-17.4Zm107.06 0V55.24h17.28V118h-17.28Zm8.52-71.28c-5.52 0-9.84-4.08-9.84-9.48s4.32-9.48 9.84-9.48 9.96 4.08 9.96 9.48-4.32 9.48-9.96 9.48Zm23.55 71.28V55.24h17.4v9.96c3.12-6.24 9.96-11.4 20.4-11.4 12.36 0 21.12 7.44 21.12 24.24V118h-17.4V80.56c0-8.52-3.36-12.6-11.04-12.6-7.44 0-13.08 4.56-13.08 13.8V118h-17.4Zm96.15 1.32c-15.24 0-27.24-10.92-27.24-31.8v-.96c0-20.64 11.88-32.76 27.6-32.76 10.08 0 16.32 4.44 19.8 10.8V26.8h17.28V118h-17.28v-10.44c-3.24 6.36-10.92 11.76-20.16 11.76Zm5.16-13.56c9.12 0 15.48-6.12 15.48-18.84v-.96c0-12.48-5.52-18.84-15-18.84-9.72 0-15.12 6.6-15.12 19.08v.96c0 12.48 6 18.6 14.64 18.6Z" fill="white"/><path d="M586.48 118.84c-19.32 0-30.72-11.04-30.72-31.56V32.2h6.6v54.36c0 18.36 8.28 26.64 24.24 26.64 16.44 0 24.72-7.92 24.72-28.2V32.2h6.72v53.76c0 20.52-10.2 32.88-31.56 32.88Zm49.29-.84V55.24h6.36v12.24c2.88-6.84 11.04-13.2 22.2-13.2 13.32 0 22.32 7.2 22.32 25.08V118h-6.36V79c0-13.32-6.24-19.2-17.4-19.2-10.44 0-20.76 6.96-20.76 20.16V118h-6.36Zm69-0V25.24h6.48V118h-6.48Zm25.4 0V55.24h6.36V118h-6.36Zm3.12-76.2c-2.52 0-4.56-2.04-4.56-4.56 0-2.4 2.04-4.44 4.56-4.44s4.44 2.04 4.44 4.44c0 2.52-1.92 4.56-4.44 4.56Zm21.93 76.2V55.24h6.36v12.24c2.88-6.84 7.44-13.2 17.64-13.2s16.2 3.96 18.84 14.08c3.96-8.88 12.84-14.04 22.32-14.04 12.12 0 21 6.6 21 24.48V118h-6.36V78.4c0-13.32-5.64-18.6-15.72-18.6-9.6 0-19.44 6.84-19.44 19.92V118h-6.36V78.4c0-13.32-5.64-18.6-15.72-18.6-9.6 0-19.44 6.84-19.44 19.92V118h-6.36Zm107.55 0V55.24h6.36V118h-6.36Zm3.12-76.2c-2.52 0-4.56-2.04-4.56-4.56 0-2.4 2.04-4.44 4.56-4.44s4.44 2.04 4.44 4.44c0 2.52-1.92 4.56-4.44 4.56Zm39.69 76.84c-9.96 0-15.36-5.88-15.36-15.96V60.64h-9.24v-5.4h9.24V40.96h6.36v14.28h16.44v5.4h-16.44v41.76c0 7.56 3.6 11.04 9.36 11.04 3.24 0 5.76-.6 7.92-1.32v5.4c-2.04.72-4.44 1.32-8.28 1.32Zm46.08.12c-18.12 0-29.76-12.84-29.76-31.68v-.96c0-18.96 12-32.04 28.8-32.04 15.12 0 27.48 9.84 27.48 30.6v2.28h-49.68c.24 16.8 8.28 26.4 23.16 26.4 10.44 0 17.52-4.32 19.68-13.08h6.36c-2.64 12-12.6 18.48-26.04 18.48Zm-22.92-36.96h42.84c-.6-15.24-8.64-22.32-20.88-22.32-12.12 0-20.76 8.64-21.96 22.32Zm86.57 36.96c-15.96 0-28.2-11.52-28.2-31.44v-.96c0-19.32 12.6-32.28 29.16-32.28 12.36 0 19.32 7.08 22.92 14.88V25.24h6.36V118h-6.36v-14.52c-3.36 7.56-12.12 15.48-23.88 15.48Zm.6-5.4c12.72 0 23.4-9.24 23.4-26.52v-.96c0-17.28-9.36-26.4-22.44-26.4-13.44 0-23.16 9.72-23.16 26.64v.96c0 17.16 9.72 26.28 22.2 26.28Z" fill="white"/><line x1="188" y1="2" x2="188" y2="148" stroke="white" stroke-width="4" stroke-linecap="round"/><defs><clipPath id="lc"><rect width="136" height="149.86" fill="white" transform="translate(0 .07)"/></clipPath></defs>
       </svg>
     </div>
-    <span class="scount" id="stepCount">1 of 14</span>
+    <span class="scount" id="stepCount">1 of 15</span>
   </div>
   <div class="ptrack"><div class="pfill" id="pFill"></div></div>
 </div>
 
 <div class="fw">
 
-  <!-- S1: Age (FIRST question) -->
+  <!-- S1: Age (auto-advance, no Continue button) -->
   <div class="sc on" id="s1">
-    <div class="tagline">Think clearly, feel calmer and become more knowledgeable.<br>One membership. Three powerful apps.</div>
+    <div class="tagline">Think clearly, feel calmer, and become more knowledgeable.<br>One membership. Three powerful apps.</div>
     <div class="st">What's your age range?</div>
-    <div class="ss">We adjust difficulty and content recommendations based on cognitive stage.</div>
+    <div class="ss">We adjust difficulty and content based on cognitive stage.</div>
     <div class="opts" data-single="1">
       <div class="opt" data-v="18-24"><span class="oi"></span><div class="ot"><h4>18 – 24</h4></div><div class="oc"></div></div>
       <div class="opt" data-v="25-34"><span class="oi"></span><div class="ot"><h4>25 – 34</h4></div><div class="oc"></div></div>
@@ -282,50 +303,98 @@ body{font-family:var(--fb);background:var(--bg);color:var(--text);overflow-x:hid
       <div class="opt" data-v="45-54"><span class="oi"></span><div class="ot"><h4>45 – 54</h4></div><div class="oc"></div></div>
       <div class="opt" data-v="55+"><span class="oi"></span><div class="ot"><h4>55+</h4></div><div class="oc"></div></div>
     </div>
-    <button class="btn" disabled onclick="go()">Continue</button>
   </div>
 
-  <!-- S2: Primary Goal -->
+  <!-- S2: Primary Goal (auto-advance, no Continue button) -->
   <div class="sc" id="s2">
     <div class="st">What's your #1 goal?</div>
-    <div class="ss">We'll personalize your Mind Unlimited experience based on what matters most to you.</div>
+    <div class="ss">We'll personalize your Mind Unlimited experience based on what matters most.</div>
     <div class="opts" data-single="1">
       <div class="opt" data-v="focus"><span class="oi">🎯</span><div class="ot"><h4>Sharpen my focus</h4><p>Improve concentration and attention</p></div><div class="oc"></div></div>
-      <div class="opt" data-v="stress"><span class="oi">🧘</span><div class="ot"><h4>Reduce stress & anxiety</h4><p>Feel calmer and more grounded</p></div><div class="oc"></div></div>
+      <div class="opt" data-v="stress"><span class="oi">🧘</span><div class="ot"><h4>Reduce stress and anxiety</h4><p>Feel calmer and more grounded</p></div><div class="oc"></div></div>
       <div class="opt" data-v="memory"><span class="oi">🧠</span><div class="ot"><h4>Boost my memory</h4><p>Remember more, forget less</p></div><div class="oc"></div></div>
       <div class="opt" data-v="sleep"><span class="oi">🌙</span><div class="ot"><h4>Sleep better</h4><p>Fall asleep faster, wake refreshed</p></div><div class="oc"></div></div>
       <div class="opt" data-v="learn"><span class="oi">⚡</span><div class="ot"><h4>Learn new things</h4><p>Expand my knowledge daily</p></div><div class="oc"></div></div>
     </div>
-    <button class="btn" disabled onclick="go()">Continue</button>
   </div>
 
-  <!-- S3: Fact Interstitial + Testimonial -->
+  <!-- S3: Fact Interstitial (no testimonial, stronger hierarchy) -->
   <div class="sc" id="s3">
     <div class="fc">
       <div class="fe">🧠</div>
       <div class="fs" id="f1s">87%</div>
-      <div class="ft" id="f1t">of adults say they wish they could improve their focus — yet only 12% actively train their brain.</div>
+      <div class="ft" id="f1t">of adults say they wish they could improve their focus, yet only 12% actively train their brain.</div>
     </div>
-    <div class="tq" id="tq1">
-      <div class="tq-text" id="tq1t">I feel sharper at work and can actually remember names now.</div>
-      <div class="tq-author" id="tq1a">— Sarah T.</div>
-    </div>
-    <div class="st">You're already ahead.</div>
-    <div class="ss">The fact that you're here puts you in the top percentile of people who actually do something about it.</div>
-    <button class="btn" onclick="go()">That's me — let's go</button>
+    <div class="st" style="font-size:34px;font-weight:700;margin-bottom:10px">You're already ahead.</div>
+    <div class="ss" style="font-weight:300;color:var(--dim)">The fact that you're here puts you in the top percentile of people who actually do something about it.</div>
+    <button class="btn" onclick="go()">That's me, let's go</button>
   </div>
 
-  <!-- S4: Elevate App Intro with Animated Ring -->
+  <!-- S4: TMC Value Proposition -->
   <div class="sc" id="s4">
+    <div class="st" style="font-size:32px;margin-bottom:12px">One membership.<br>Three powerful apps.</div>
+    <div class="ss">Mind Unlimited brings together the best tools for your brain, all in one plan.</div>
+    <div class="vp-apps">
+      <div class="vp-app">
+        <div class="app-icon"><img src="assets/elevate-icon.png" alt="Elevate"></div>
+        <div class="vp-app-name">Elevate</div>
+        <div class="vp-app-tag">Brain training</div>
+      </div>
+      <div class="vp-app">
+        <div class="app-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none"><rect width="96" height="96" rx="20" fill="white"/><path d="M65.71 48c-.15.2-8.49 8.28-18.82 2.67C36.86 45.22 30.52 48 30.41 47.99V80h21.22c4.98 0 9.75-2.03 13.27-5.64a19.59 19.59 0 005.5-13.62c.01-4.69-1.65-9.22-4.68-12.73Z" fill="#73D4DA"/><path d="M70.4 35.28a19.59 19.59 0 00-5.5-13.63A18.84 18.84 0 0051.63 16H30.41v26.73V47.98c.17-.22 8.98-9.49 19.31-3.87 9.84 5.34 15.67 3.86 15.97 3.88a19.22 19.22 0 004.68-12.73l.03.02Z" fill="#2BA0FF"/><path d="M30.4 47.99s5.95.32 16.05 5.8c10.42 5.67 19.27-5.8 19.27-5.8s-5.96-.31-16.05-5.79C39.25 36.53 30.4 47.99 30.4 47.99Z" fill="#006A7A"/></svg>
+        </div>
+        <div class="vp-app-name">Balance</div>
+        <div class="vp-app-tag">Meditation</div>
+      </div>
+      <div class="vp-app">
+        <div class="app-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 97" fill="none"><rect y=".5" width="96" height="96" rx="20" fill="white"/><path d="M74.89 23.89a2.6 2.6 0 013.15 2.17l2.59 14.57a2.6 2.6 0 01-2.2 2.96l-23.27 4.19a2.6 2.6 0 01-2.95-2.17l-2.59-14.57a2.6 2.6 0 012.2-2.96l23.07-4.19Z" fill="#73D4DA"/><path d="M82.98 59.82a2.6 2.6 0 01-.3 3.83l-11.25 8.54a2.6 2.6 0 01-3.67-.35L52.39 54.67a2.6 2.6 0 01.3-3.83l11.24-8.54a2.6 2.6 0 013.67.35l15.38 17.17Z" fill="#2BA0FF"/><path d="M56.09 84.84a2.6 2.6 0 01-3.45-.65L38.81 81.47a2.6 2.6 0 01-1.6-3.49l8.03-22.37a2.6 2.6 0 013.45.65l13.84 5.03a2.6 2.6 0 011.6 3.49l-8.04 22.06Z" fill="#C8A9FC"/><path d="M21.11 73.91a2.6 2.6 0 01-3.15-2.17l-2.59-14.57a2.6 2.6 0 012.2-2.97l23.27-4.19a2.6 2.6 0 012.95 2.17l2.59 14.57a2.6 2.6 0 01-2.2 2.97l-23.07 4.19Z" fill="#5EB91F"/><path d="M13.02 37.98a2.6 2.6 0 01.3-3.83l11.24-8.54a2.6 2.6 0 013.67.35l15.24 17.17a2.6 2.6 0 01-.3 3.83L31.93 55.5a2.6 2.6 0 01-3.67-.35L13.02 37.98Z" fill="#F2D427"/><path d="M39.91 12.96a2.6 2.6 0 013.45.65l13.84 5.03a2.6 2.6 0 011.6 3.49l-8.03 22.37a2.6 2.6 0 01-3.45-.65l-13.84-5.03a2.6 2.6 0 01-1.6-3.49l8.03-22.37Z" fill="#FC97B8"/></svg>
+        </div>
+        <div class="vp-app-name">Spark</div>
+        <div class="vp-app-tag">Learning</div>
+      </div>
+    </div>
+    <div class="vp-divider"></div>
+    <div class="tagline">Each app works on its own. Together, they cover every angle of mental fitness.</div>
+    <button class="btn" onclick="go()">Show me how it works</button>
+  </div>
+
+  <!-- S5: Multi-select (keep Continue button) -->
+  <div class="sc" id="s5">
+    <div class="st">What would you like to improve?</div>
+    <div class="ss">Select all that apply. This helps us tailor your training across all 3 apps.</div>
+    <div class="opts" data-multi="1">
+      <div class="opt" data-v="wm"><span class="oi">💭</span><div class="ot"><h4>Working memory</h4></div><div class="ocm"></div></div>
+      <div class="opt" data-v="vc"><span class="oi">📝</span><div class="ot"><h4>Vocabulary and communication</h4></div><div class="ocm"></div></div>
+      <div class="opt" data-v="mm"><span class="oi">🔢</span><div class="ot"><h4>Mental math and reasoning</h4></div><div class="ocm"></div></div>
+      <div class="opt" data-v="md"><span class="oi">🧘</span><div class="ot"><h4>Meditation and mindfulness</h4></div><div class="ocm"></div></div>
+      <div class="opt" data-v="sl"><span class="oi">😴</span><div class="ot"><h4>Sleep quality</h4></div><div class="ocm"></div></div>
+      <div class="opt" data-v="gk"><span class="oi">🌍</span><div class="ot"><h4>General knowledge</h4></div><div class="ocm"></div></div>
+    </div>
+    <button class="btn" disabled onclick="go()">Continue</button>
+  </div>
+
+  <!-- S6: Elevate App Intro -->
+  <div class="sc" id="s6">
+    <div class="rec-badge" id="recElevate">✦ Recommended for you</div>
     <div class="app-intro">
       <div class="app-icon"><img src="assets/elevate-icon.png" alt="Elevate"></div>
       <div class="app-name">Elevate</div>
-      <div class="app-desc">Sharpen memory, vocab, math, and more in minutes a day.</div>
+      <div class="app-desc">Sharpen memory, vocab, math, and more in just minutes a day.</div>
+      <div class="app-screen">
+        <div class="app-screen-row" style="width:45%;background:var(--blue);margin-top:20px"></div>
+        <div class="app-screen-block" style="width:100%;height:80px;background:linear-gradient(135deg,rgba(43,160,255,.15),rgba(43,160,255,.05))"></div>
+        <div class="app-screen-row" style="width:70%;background:rgba(255,255,255,.08)"></div>
+        <div class="app-screen-row" style="width:55%;background:rgba(255,255,255,.06)"></div>
+        <div class="app-screen-block" style="width:100%;height:48px;background:rgba(43,160,255,.12);border-radius:24px"></div>
+        <div class="app-screen-row" style="width:40%;background:rgba(255,255,255,.05);margin:0 auto"></div>
+      </div>
       <div class="ring-stat" data-pct="96" data-color="var(--blue)">
         <svg viewBox="0 0 80 80"><circle class="ring-bg" cx="40" cy="40" r="35"/><circle class="ring-fill" cx="40" cy="40" r="35" stroke="var(--blue)" transform="rotate(-90 40 40)"/></svg>
         <div class="ring-num" style="color:var(--blue)" data-count="96">0%</div>
       </div>
-      <div class="ring-label">improved their vocabulary</div>
+      <div class="ring-label">improved their vocabulary after using Elevate</div>
     </div>
     <div class="tq">
       <div class="tq-text">After just two weeks of daily exercises, I noticed a real difference in my focus during meetings.</div>
@@ -334,34 +403,27 @@ body{font-family:var(--fb);background:var(--bg);color:var(--text);overflow-x:hid
     <button class="btn" onclick="go()">Continue</button>
   </div>
 
-  <!-- S5: Multi-select improvements -->
-  <div class="sc" id="s5">
-    <div class="st">What would you like to improve?</div>
-    <div class="ss">Select all that apply — this helps us tailor your training across all 3 apps.</div>
-    <div class="opts" data-multi="1">
-      <div class="opt" data-v="wm"><span class="oi">💭</span><div class="ot"><h4>Working memory</h4></div><div class="ocm"></div></div>
-      <div class="opt" data-v="vc"><span class="oi">📝</span><div class="ot"><h4>Vocabulary & communication</h4></div><div class="ocm"></div></div>
-      <div class="opt" data-v="mm"><span class="oi">🔢</span><div class="ot"><h4>Mental math & reasoning</h4></div><div class="ocm"></div></div>
-      <div class="opt" data-v="md"><span class="oi">🧘</span><div class="ot"><h4>Meditation & mindfulness</h4></div><div class="ocm"></div></div>
-      <div class="opt" data-v="sl"><span class="oi">😴</span><div class="ot"><h4>Sleep quality</h4></div><div class="ocm"></div></div>
-      <div class="opt" data-v="gk"><span class="oi">🌍</span><div class="ot"><h4>General knowledge</h4></div><div class="ocm"></div></div>
-    </div>
-    <button class="btn" disabled onclick="go()">Continue</button>
-  </div>
-
-  <!-- S6: Balance App Intro with Animated Ring -->
-  <div class="sc" id="s6">
+  <!-- S7: Balance App Intro -->
+  <div class="sc" id="s7">
+    <div class="rec-badge" id="recBalance">✦ Recommended for you</div>
     <div class="app-intro">
       <div class="app-icon">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none"><rect width="96" height="96" rx="20" fill="white"/><path d="M65.71 48c-.15.2-8.49 8.28-18.82 2.67C36.86 45.22 30.52 48 30.41 47.99V80h21.22c4.98 0 9.75-2.03 13.27-5.64a19.59 19.59 0 005.5-13.62c.01-4.69-1.65-9.22-4.68-12.73Z" fill="#73D4DA"/><path d="M70.4 35.28a19.59 19.59 0 00-5.5-13.63A18.84 18.84 0 0051.63 16H30.41v26.73V47.98c.17-.22 8.98-9.49 19.31-3.87 9.84 5.34 15.67 3.86 15.97 3.88a19.22 19.22 0 004.68-12.73l.03.02Z" fill="#2BA0FF"/><path d="M30.4 47.99s5.95.32 16.05 5.8c10.42 5.67 19.27-5.8 19.27-5.8s-5.96-.31-16.05-5.79C39.25 36.53 30.4 47.99 30.4 47.99Z" fill="#006A7A"/></svg>
       </div>
       <div class="app-name">Balance</div>
-      <div class="app-desc">Improve sleep, stress, and focus with personalized meditation.</div>
+      <div class="app-desc">Personalized meditation for better sleep, less stress, and sharper focus.</div>
+      <div class="app-screen">
+        <div class="app-screen-circle" style="width:64px;height:64px;background:radial-gradient(circle,rgba(115,212,218,.2),rgba(115,212,218,.05));margin-top:20px"></div>
+        <div class="app-screen-row" style="width:60%;background:var(--cyan);margin:0 auto"></div>
+        <div class="app-screen-row" style="width:40%;background:rgba(255,255,255,.06);margin:0 auto"></div>
+        <div class="app-screen-block" style="width:100%;height:48px;background:rgba(115,212,218,.08);margin-top:16px"></div>
+        <div class="app-screen-block" style="width:100%;height:48px;background:rgba(115,212,218,.06)"></div>
+      </div>
       <div class="ring-stat" data-pct="94" data-color="var(--cyan)">
         <svg viewBox="0 0 80 80"><circle class="ring-bg" cx="40" cy="40" r="35"/><circle class="ring-fill" cx="40" cy="40" r="35" stroke="var(--cyan)" transform="rotate(-90 40 40)"/></svg>
         <div class="ring-num" style="color:var(--cyan)" data-count="94">0%</div>
       </div>
-      <div class="ring-label">felt more relaxed after one week</div>
+      <div class="ring-label">felt more relaxed after one week of Balance</div>
     </div>
     <div class="tq">
       <div class="tq-text">I used to lie awake for hours. Balance helped me build a routine that actually works.</div>
@@ -370,31 +432,38 @@ body{font-family:var(--fb);background:var(--bg);color:var(--text);overflow-x:hid
     <button class="btn" onclick="go()">Continue</button>
   </div>
 
-  <!-- S7: Training frequency -->
-  <div class="sc" id="s7">
+  <!-- S8: Training frequency (auto-advance, no Continue button) -->
+  <div class="sc" id="s8">
     <div class="st">How often do you currently train your mind?</div>
-    <div class="ss">No wrong answers — this helps calibrate your starting level.</div>
+    <div class="ss">No wrong answers. This helps calibrate your starting level.</div>
     <div class="opts" data-single="1">
       <div class="opt" data-v="daily"><span class="oi">🔥</span><div class="ot"><h4>Daily</h4><p>I already have a routine</p></div><div class="oc"></div></div>
       <div class="opt" data-v="sometimes"><span class="oi">🌤️</span><div class="ot"><h4>A few times a week</h4><p>I try but could be more consistent</p></div><div class="oc"></div></div>
       <div class="opt" data-v="rarely"><span class="oi">🌱</span><div class="ot"><h4>Rarely or never</h4><p>I'm just getting started</p></div><div class="oc"></div></div>
     </div>
-    <button class="btn" disabled onclick="go()">Continue</button>
   </div>
 
-  <!-- S8: Spark App Intro with Animated Ring -->
-  <div class="sc" id="s8">
+  <!-- S9: Spark App Intro (with bridge copy) -->
+  <div class="sc" id="s9">
+    <div class="rec-badge" id="recSpark">✦ Recommended for you</div>
     <div class="app-intro">
       <div class="app-icon">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 97" fill="none"><rect y=".5" width="96" height="96" rx="20" fill="white"/><path d="M74.89 23.89a2.6 2.6 0 013.15 2.17l2.59 14.57a2.6 2.6 0 01-2.2 2.96l-23.27 4.19a2.6 2.6 0 01-2.95-2.17l-2.59-14.57a2.6 2.6 0 012.2-2.96l23.07-4.19Z" fill="#73D4DA"/><path d="M82.98 59.82a2.6 2.6 0 01-.3 3.83l-11.25 8.54a2.6 2.6 0 01-3.67-.35L52.39 54.67a2.6 2.6 0 01.3-3.83l11.24-8.54a2.6 2.6 0 013.67.35l15.38 17.17Z" fill="#2BA0FF"/><path d="M56.09 84.84a2.6 2.6 0 01-3.45-.65L38.81 81.47a2.6 2.6 0 01-1.6-3.49l8.03-22.37a2.6 2.6 0 013.45.65l13.84 5.03a2.6 2.6 0 011.6 3.49l-8.04 22.06Z" fill="#C8A9FC"/><path d="M21.11 73.91a2.6 2.6 0 01-3.15-2.17l-2.59-14.57a2.6 2.6 0 012.2-2.97l23.27-4.19a2.6 2.6 0 012.95 2.17l2.59 14.57a2.6 2.6 0 01-2.2 2.97l-23.07 4.19Z" fill="#5EB91F"/><path d="M13.02 37.98a2.6 2.6 0 01.3-3.83l11.24-8.54a2.6 2.6 0 013.67.35l15.24 17.17a2.6 2.6 0 01-.3 3.83L31.93 55.5a2.6 2.6 0 01-3.67-.35L13.02 37.98Z" fill="#F2D427"/><path d="M39.91 12.96a2.6 2.6 0 013.45.65l13.84 5.03a2.6 2.6 0 011.6 3.49l-8.03 22.37a2.6 2.6 0 01-3.45-.65l-13.84-5.03a2.6 2.6 0 01-1.6-3.49l8.03-22.37Z" fill="#FC97B8"/></svg>
       </div>
       <div class="app-name">Spark</div>
-      <div class="app-desc">Learn something new, one puzzle at a time.</div>
+      <div class="app-desc">Every bit of training adds up. Spark makes learning feel effortless, one puzzle at a time.</div>
+      <div class="app-screen">
+        <div class="app-screen-block" style="width:100%;height:100px;background:linear-gradient(135deg,rgba(94,185,31,.12),rgba(200,169,252,.08));margin-top:20px;border-radius:16px"></div>
+        <div class="app-screen-row" style="width:75%;background:var(--green)"></div>
+        <div class="app-screen-row" style="width:50%;background:rgba(255,255,255,.06)"></div>
+        <div class="app-screen-block" style="width:100%;height:40px;background:rgba(94,185,31,.1)"></div>
+        <div class="app-screen-block" style="width:100%;height:40px;background:rgba(200,169,252,.08)"></div>
+      </div>
       <div class="ring-stat" data-pct="91" data-color="var(--green)">
         <svg viewBox="0 0 80 80"><circle class="ring-bg" cx="40" cy="40" r="35"/><circle class="ring-fill" cx="40" cy="40" r="35" stroke="var(--green)" transform="rotate(-90 40 40)"/></svg>
         <div class="ring-num" style="color:var(--green)" data-count="91">0%</div>
       </div>
-      <div class="ring-label">discovered new interests</div>
+      <div class="ring-label">discovered new interests with Spark</div>
     </div>
     <div class="tq">
       <div class="tq-text">I've learned more in 3 months with Spark than I did in a year of podcasts.</div>
@@ -403,12 +472,12 @@ body{font-family:var(--fb);background:var(--bg);color:var(--text);overflow-x:hid
     <button class="btn" onclick="go()">Continue</button>
   </div>
 
-  <!-- S9: Social Proof + Animated Stats -->
-  <div class="sc" id="s9">
+  <!-- S10: Social Proof + Animated Stats -->
+  <div class="sc" id="s10">
     <div class="fc">
       <div class="fe">🌎</div>
       <div class="fs" data-count-big="80">0M+</div>
-      <div class="ft">people have trained with Elevate and Balance — from over 150 countries.</div>
+      <div class="ft">people have trained with Elevate and Balance across over 150 countries.</div>
     </div>
     <div class="stats-row">
       <div class="stat-ring-card">
@@ -442,20 +511,19 @@ body{font-family:var(--fb);background:var(--bg);color:var(--text);overflow-x:hid
     <button class="btn" onclick="go()">Continue</button>
   </div>
 
-  <!-- S10: Time preference -->
-  <div class="sc" id="s10">
+  <!-- S11: Time preference (auto-advance, no Continue button) -->
+  <div class="sc" id="s11">
     <div class="st">When do you prefer to train?</div>
-    <div class="ss">We'll schedule reminders at your optimal time.</div>
+    <div class="ss">We'll schedule reminders at your ideal time.</div>
     <div class="opts" data-single="1">
       <div class="opt" data-v="morning"><span class="oi">🌅</span><div class="ot"><h4>Morning</h4><p>Start the day sharp</p></div><div class="oc"></div></div>
       <div class="opt" data-v="afternoon"><span class="oi">☀️</span><div class="ot"><h4>Afternoon</h4><p>Midday mental reset</p></div><div class="oc"></div></div>
       <div class="opt" data-v="evening"><span class="oi">🌙</span><div class="ot"><h4>Evening</h4><p>Wind down and reflect</p></div><div class="oc"></div></div>
     </div>
-    <button class="btn" disabled onclick="go()">Continue</button>
   </div>
 
-  <!-- S11: Outcomes + Build Plan (Animated Ring) -->
-  <div class="sc" id="s11">
+  <!-- S12: Outcomes + Build Plan -->
+  <div class="sc" id="s12">
     <div class="ring-stat" data-pct="97" data-color="var(--blue)" style="width:130px;height:130px;margin-bottom:20px">
       <svg viewBox="0 0 80 80"><circle class="ring-bg" cx="40" cy="40" r="35"/><circle class="ring-fill" cx="40" cy="40" r="35" stroke="var(--blue)" transform="rotate(-90 40 40)"/></svg>
       <div class="ring-num" style="color:var(--blue);font-size:32px" data-count="97">0%</div>
@@ -466,12 +534,12 @@ body{font-family:var(--fb);background:var(--bg);color:var(--text);overflow-x:hid
       <div class="tq-author">— James R., Consultant</div>
     </div>
     <div class="st">Real results, fast.</div>
-    <div class="ss">With 3 apps working together — brain training, meditation, and knowledge — you're covering all the bases.</div>
+    <div class="ss">With 3 apps working together, you're covering brain training, meditation, and knowledge all at once.</div>
     <button class="btn" onclick="go()">Build my plan</button>
   </div>
 
-  <!-- S12: Loading / Analysis (Clinical-Grade) -->
-  <div class="sc" id="s12">
+  <!-- S13: Loading / Analysis -->
+  <div class="sc" id="s13">
     <div class="brain-vis">
       <div class="scan-ring"></div>
       <div class="brain-ring brain-ring-1"></div>
@@ -489,7 +557,7 @@ body{font-family:var(--fb);background:var(--bg);color:var(--text);overflow-x:hid
         <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M24 4C12.95 4 4 12.95 4 24s8.95 20 20 20 20-8.95 20-20S35.05 4 24 4Zm0 36c-8.84 0-16-7.16-16-16S15.16 8 24 8s16 7.16 16 16-7.16 16-16 16Z" fill="rgba(43,160,255,.15)"/><circle cx="24" cy="18" r="3" fill="#73D4DA"/><circle cx="18" cy="26" r="2.5" fill="#FC97B8"/><circle cx="30" cy="26" r="2.5" fill="#2BA0FF"/><circle cx="24" cy="32" r="2" fill="#5EB91F"/><circle cx="28" cy="20" r="1.5" fill="#F2D427"/><line x1="24" y1="18" x2="18" y2="26" stroke="rgba(43,160,255,.2)" stroke-width="1"/><line x1="24" y1="18" x2="30" y2="26" stroke="rgba(115,212,218,.2)" stroke-width="1"/><line x1="18" y1="26" x2="24" y2="32" stroke="rgba(252,151,184,.2)" stroke-width="1"/><line x1="30" y1="26" x2="24" y2="32" stroke="rgba(94,185,31,.2)" stroke-width="1"/></svg>
       </div>
     </div>
-    <div class="st">Building your personalized plan…</div>
+    <div class="st">Building your personalized plan...</div>
     <div class="ss" style="margin-bottom:16px">Analyzing your responses across all 3 apps.</div>
     <div class="authority">
       <div class="authority-badge">
@@ -499,40 +567,51 @@ body{font-family:var(--fb);background:var(--bg);color:var(--text);overflow-x:hid
       <div class="authority-sub">Formulated alongside cognitive experts and neuroscientists.</div>
     </div>
     <div class="ls">
-      <div class="li" id="l1"><span class="lic">🎯</span><span class="lil">Mapping your goals to Elevate exercises…</span><div class="lsp" id="l1s"></div></div>
-      <div class="li" id="l2"><span class="lic">🧘</span><span class="lil">Selecting Balance meditations for you…</span><div class="lsp" id="l2s" style="display:none"></div></div>
-      <div class="li" id="l3"><span class="lic">⚡</span><span class="lil">Curating Spark content to your interests…</span><div class="lsp" id="l3s" style="display:none"></div></div>
-      <div class="li" id="l4"><span class="lic">📋</span><span class="lil">Generating your daily schedule…</span><div class="lsp" id="l4s" style="display:none"></div></div>
+      <div class="li" id="l1"><span class="lic">🎯</span><span class="lil">Mapping your goals to Elevate exercises...</span><div class="lsp" id="l1s"></div></div>
+      <div class="li" id="l2"><span class="lic">🧘</span><span class="lil">Selecting Balance meditations for you...</span><div class="lsp" id="l2s" style="display:none"></div></div>
+      <div class="li" id="l3"><span class="lic">⚡</span><span class="lil">Curating Spark content to your interests...</span><div class="lsp" id="l3s" style="display:none"></div></div>
+      <div class="li" id="l4"><span class="lic">📋</span><span class="lil">Generating your daily schedule...</span><div class="lsp" id="l4s" style="display:none"></div></div>
     </div>
   </div>
 
-  <!-- S13: Gift Reveal -->
-  <div class="sc" id="s13">
+  <!-- S14: Gift Reveal (clean SVG gift) -->
+  <div class="sc" id="s14">
     <div class="st">Your plan is ready!</div>
-    <div class="ss">Before we continue — we have something special for you.</div>
+    <div class="ss">Before we continue, we have something special for you.</div>
     <div class="gift-wrap">
       <div class="gift-label">Tap to reveal your reward</div>
       <div class="gift-box" id="giftBox" onclick="revealGift()">
-        <div class="gift-lid">
-          <div class="gift-lid-ribbon"></div>
-        </div>
-        <div class="gift-base">
-          <div class="gift-ribbon-v"></div>
-          <div class="gift-ribbon-h"></div>
-          <div class="gift-code"><span class="gift-code-text">MIND40</span></div>
+        <svg class="gift-closed" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Bow -->
+          <path d="M70 30C60 30 52 22 50 16c-1-3 1-5 4-4 6 2 14 8 16 18Z" fill="rgba(43,160,255,.5)"/>
+          <path d="M70 30c10 0 18-8 20-14 1-3-1-5-4-4-6 2-14 8-16 18Z" fill="rgba(43,160,255,.5)"/>
+          <circle cx="70" cy="30" r="8" fill="#2BA0FF"/>
+          <!-- Lid -->
+          <rect x="18" y="30" width="104" height="22" rx="6" fill="#1e3a5f" stroke="rgba(43,160,255,.3)" stroke-width="1.5"/>
+          <rect x="62" y="30" width="16" height="22" fill="rgba(43,160,255,.2)"/>
+          <!-- Base -->
+          <rect x="24" y="52" width="92" height="68" rx="8" fill="#162d4a" stroke="rgba(43,160,255,.2)" stroke-width="1.5"/>
+          <rect x="62" y="52" width="16" height="68" fill="rgba(43,160,255,.15)"/>
+          <rect x="24" y="82" width="92" height="16" fill="rgba(43,160,255,.08)"/>
+          <!-- Shimmer -->
+          <rect x="34" y="62" width="24" height="3" rx="1.5" fill="rgba(255,255,255,.06)"/>
+          <rect x="34" y="70" width="16" height="3" rx="1.5" fill="rgba(255,255,255,.04)"/>
+        </svg>
+        <div class="gift-open-content">
+          <span class="gift-code-text">MIND40</span>
         </div>
       </div>
       <div class="gift-tap" id="giftTap">Tap the gift to see what you've unlocked</div>
       <div class="gift-applied" id="giftApplied">
         <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="8" fill="#5EB91F"/><path d="M4.5 8l2.5 2.5 4.5-4.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
-        40% off — code auto-applied at checkout
+        40% off, code auto-applied at checkout
       </div>
     </div>
     <button class="btn" id="giftBtn" disabled onclick="go()">See my personalized plan</button>
   </div>
 
-  <!-- S14: Plan Summary + Checkout -->
-  <div class="sc" id="s14">
+  <!-- S15: Plan Summary + Checkout -->
+  <div class="sc" id="s15">
     <div class="tb">
       <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M8 4v4.5l3 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg>
       <span>Offer reserved for <strong id="timer">14:59</strong></span>
@@ -546,13 +625,13 @@ body{font-family:var(--fb);background:var(--bg);color:var(--text);overflow-x:hid
       <div class="pis">
         <div class="pi">
           <div class="pi-icon"><img src="assets/elevate-icon.png" alt="Elevate"></div>
-          <div><strong>Elevate</strong> — Focus & memory training calibrated to your level</div>
+          <div><strong>Elevate</strong> — Focus and memory training, calibrated to your level</div>
         </div>
         <div class="pi">
           <div class="pi-icon">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none"><rect width="96" height="96" rx="20" fill="white"/><path d="M65.71 48c-.15.2-8.49 8.28-18.82 2.67C36.86 45.22 30.52 48 30.41 47.99V80h21.22c4.98 0 9.75-2.03 13.27-5.64a19.59 19.59 0 005.5-13.62c.01-4.69-1.65-9.22-4.68-12.73Z" fill="#73D4DA"/><path d="M70.4 35.28a19.59 19.59 0 00-5.5-13.63A18.84 18.84 0 0051.63 16H30.41v26.73V47.98c.17-.22 8.98-9.49 19.31-3.87 9.84 5.34 15.67 3.86 15.97 3.88a19.22 19.22 0 004.68-12.73l.03.02Z" fill="#2BA0FF"/><path d="M30.4 47.99s5.95.32 16.05 5.8c10.42 5.67 19.27-5.8 19.27-5.8s-5.96-.31-16.05-5.79C39.25 36.53 30.4 47.99 30.4 47.99Z" fill="#006A7A"/></svg>
           </div>
-          <div><strong>Balance</strong> — Personalized meditation for stress relief & sleep</div>
+          <div><strong>Balance</strong> — Personalized meditation for stress relief and sleep</div>
         </div>
         <div class="pi">
           <div class="pi-icon">
@@ -574,12 +653,12 @@ body{font-family:var(--fb);background:var(--bg);color:var(--text);overflow-x:hid
     <div class="prs" id="priceDisplay">
       <div class="prw">$99.99/year</div>
       <div class="prn">$59.99<small>/year</small></div>
-      <div class="prp">That's just $4.99/mo — less than a single coffee</div>
+      <div class="prp">That's just $4.99/mo, less than a single coffee</div>
     </div>
 
     <div class="free-trial">
       <div class="free-trial-text">Your first 7 days are completely free</div>
-      <div class="free-trial-sub">Cancel anytime before your trial ends — no charge.</div>
+      <div class="free-trial-sub">Cancel anytime before your trial ends. No charge.</div>
     </div>
 
     <button class="btn" onclick="checkout()" style="margin-bottom:12px">Start My Free Trial — $0.00 today</button>
@@ -605,7 +684,7 @@ body{font-family:var(--fb);background:var(--bg);color:var(--text);overflow-x:hid
 <!-- EXIT POPUP -->
 <div class="eo" id="eo">
   <div class="em">
-    <div class="st">Wait — your plan is almost ready!</div>
+    <div class="st">Wait, your plan is almost ready!</div>
     <div class="ss">Are you sure you want to leave? Your personalized results won't be saved.</div>
     <div class="ebs">
       <button class="btn" onclick="ce()">Keep building my plan</button>
@@ -618,7 +697,7 @@ body{font-family:var(--fb);background:var(--bg);color:var(--text);overflow-x:hid
 <div class="confetti-wrap" id="confettiWrap"></div>
 
 <script>
-let cur=1,tot=14;
+let cur=1,tot=15;
 
 function up(){
   document.getElementById('pFill').style.width=(cur/tot*100)+'%';
@@ -632,28 +711,26 @@ function go(){
   const n=document.getElementById('s'+cur);
   n.style.display='flex';void n.offsetWidth;n.classList.add('on');
   window.scrollTo({top:0,behavior:'smooth'});
-  // Trigger animated stats/rings on the new screen
   setTimeout(()=>animateScreen(n),350);
-  if(cur===12)runLoad();
+  if(cur===13)runLoad();
+  // After multi-select (s5), update recommendation badges
+  if(cur===6)updateRecs();
 }
 
 // Animate rings & counters when a screen becomes active
 function animateScreen(screen){
-  // Large rings
   screen.querySelectorAll('.ring-stat').forEach(rs=>{
     const pct=parseInt(rs.dataset.pct);
-    const circ=220; // 2*PI*35
+    const circ=220;
     rs.style.setProperty('--offset', circ*(1-pct/100));
     rs.classList.add('anim');
   });
-  // Small stat rings
   screen.querySelectorAll('.stat-ring-sm').forEach(rs=>{
     const pct=parseInt(rs.dataset.pct);
-    const circ=parseInt(rs.dataset.circ)||188; // 2*PI*30
+    const circ=parseInt(rs.dataset.circ)||188;
     rs.style.setProperty('--offset', circ*(1-pct/100));
     rs.classList.add('anim');
   });
-  // Animated counters
   screen.querySelectorAll('[data-count]').forEach(el=>{
     const target=parseInt(el.dataset.count);
     const dur=1600;
@@ -666,7 +743,6 @@ function animateScreen(screen){
     }
     requestAnimationFrame(tick);
   });
-  // Big number counter (80M+)
   screen.querySelectorAll('[data-count-big]').forEach(el=>{
     const target=parseInt(el.dataset.countBig);
     const dur=1800;
@@ -695,31 +771,41 @@ document.querySelectorAll('.opts').forEach(g=>{
   });
 });
 
-// Dynamic facts & testimonials based on goal (s2 is now the goal screen)
+// Dynamic facts based on goal (s2)
 document.querySelectorAll('#s2 .opt').forEach(o=>{
   o.addEventListener('click',()=>setTimeout(()=>{
     const v=document.querySelector('#s2 .opt.sel')?.dataset.v;
     const f={
-      focus:{s:'87%',t:'of adults wish they could improve their focus — yet only 12% actively train their brain.'},
+      focus:{s:'87%',t:'of adults say they wish they could improve their focus, yet only 12% actively train their brain.'},
       stress:{s:'77%',t:'of people experience stress that affects their physical health. Meditation can reduce cortisol by 23%.'},
       memory:{s:'40%',t:'of what we learn is forgotten within 24 hours. Regular brain training can reverse this curve.'},
       sleep:{s:'70M',t:'Americans suffer from chronic sleep issues. Guided meditation before bed reduces time to fall asleep by 50%.'},
-      learn:{s:'15 min',t:'of daily learning compounds to 91 hours/year — the equivalent of 2 full college courses.'}
-    }[v]||{s:'87%',t:'of adults wish they could improve their focus — yet only 12% actively train their brain.'};
+      learn:{s:'15 min',t:'of daily learning compounds to 91 hours per year. That\'s the equivalent of 2 full college courses.'}
+    }[v]||{s:'87%',t:'of adults say they wish they could improve their focus, yet only 12% actively train their brain.'};
     document.getElementById('f1s').textContent=f.s;
     document.getElementById('f1t').textContent=f.t;
-
-    const tq={
-      focus:{t:'I feel sharper at work and can actually remember names now.',a:'— Sarah T.'},
-      stress:{t:'I used to feel overwhelmed daily. Now I have tools to reset in minutes.',a:'— James R.'},
-      memory:{t:'My memory has improved dramatically. I no longer forget why I walked into a room.',a:'— Patricia M.'},
-      sleep:{t:'I finally fall asleep without racing thoughts. Balance changed my nights.',a:'— Maria L.'},
-      learn:{t:"I've learned more in 3 months with Spark than I did in a year of podcasts.",a:'— David K.'}
-    }[v]||{t:'I feel sharper at work and can actually remember names now.',a:'— Sarah T.'};
-    document.getElementById('tq1t').textContent=tq.t;
-    document.getElementById('tq1a').textContent=tq.a;
   },50));
 });
+
+// Dynamic app recommendations based on multi-select (s5)
+function updateRecs(){
+  const sel=Array.from(document.querySelectorAll('#s5 .opt.sel')).map(o=>o.dataset.v);
+  const cognitive=['wm','vc','mm'];
+  const wellness=['md','sl'];
+  const learning=['gk'];
+  const hasCog=sel.some(v=>cognitive.includes(v));
+  const hasWell=sel.some(v=>wellness.includes(v));
+  const hasLearn=sel.some(v=>learning.includes(v));
+  if(hasCog)document.getElementById('recElevate').classList.add('show');
+  if(hasWell)document.getElementById('recBalance').classList.add('show');
+  if(hasLearn)document.getElementById('recSpark').classList.add('show');
+  // If nothing specific matched, recommend all
+  if(!hasCog&&!hasWell&&!hasLearn){
+    document.getElementById('recElevate').classList.add('show');
+    document.getElementById('recBalance').classList.add('show');
+    document.getElementById('recSpark').classList.add('show');
+  }
+}
 
 // Loading sequence
 function runLoad(){
@@ -787,9 +873,9 @@ function setPlan(plan){
   });
   const d=document.getElementById('priceDisplay');
   if(plan==='annual'){
-    d.innerHTML='<div class="prw">$99.99/year</div><div class="prn">$59.99<small>/year</small></div><div class="prp">That\'s just $4.99/mo — less than a single coffee</div>';
+    d.innerHTML='<div class="prw">$99.99/year</div><div class="prn">$59.99<small>/year</small></div><div class="prp">That\'s just $4.99/mo, less than a single coffee</div>';
   }else{
-    d.innerHTML='<div class="prn">$9.99<small>/month</small></div><div class="prp">Flexible monthly billing — cancel anytime</div>';
+    d.innerHTML='<div class="prn">$9.99<small>/month</small></div><div class="prp">Flexible monthly billing, cancel anytime</div>';
   }
 }
 
@@ -807,7 +893,7 @@ function checkout(){window.location.href='https://start.themindcompany.com/'}
 // Exit intent
 let ex=false;
 document.addEventListener('mouseleave',e=>{
-  if(e.clientY<10&&!ex&&cur>2&&cur<14){
+  if(e.clientY<10&&!ex&&cur>2&&cur<15){
     document.getElementById('eo').classList.add('show');ex=true;
   }
 });
