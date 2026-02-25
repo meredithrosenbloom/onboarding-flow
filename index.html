@@ -4,123 +4,196 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mind Unlimited — Your Personalized Plan</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0a0a0a;--bg-card:#141414;--bg-card-h:#1a1a1a;--text:#f5f5f5;--muted:#8a8a8a;--dim:#555;--blue:#3bb5ff;--blue-g:rgba(59,181,255,.12);--blue-d:#2a9ee0;--green:#4ecb71;--green-g:rgba(78,203,113,.1);--orange:#ff9f43;--purple:#a78bfa;--r:16px;--rs:12px;--ff:'Fraunces',serif;--fb:'DM Sans',sans-serif;--e:cubic-bezier(.4,0,.2,1)}
+:root{--bg:#0a0a0b;--bg-card:#141414;--bg-card-h:#1c1c1c;--text:#f5f5f5;--muted:#9a9a9a;--dim:#666;--blue:#2BA0FF;--blue-g:rgba(43,160,255,.10);--blue-d:#1F72B5;--cyan:#73D4DA;--cyan-g:rgba(115,212,218,.10);--green:#5EB91F;--green-g:rgba(94,185,31,.10);--pink:#FC97B8;--yellow:#F2D427;--orange:#C95710;--purple:#C8A9FC;--r:20px;--rs:14px;--ff:'Fraunces',serif;--fb:'Inter',sans-serif;--e:cubic-bezier(.4,0,.2,1)}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:var(--fb);background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased;min-height:100dvh}
 
-/* PROGRESS */
-.pbar{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,10,10,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:14px 20px 10px;border-bottom:1px solid rgba(255,255,255,.04)}
-.ptop{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.logo{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.02em}
-.ldots{display:grid;grid-template-columns:repeat(3,6px);gap:2px}
-.ldots span{width:6px;height:6px;border-radius:50%}
-.ldots span:nth-child(1){background:#5ce1e6}.ldots span:nth-child(2){background:#ffde59}.ldots span:nth-child(3){background:#ff66c4}
-.ldots span:nth-child(4){background:#5ce1e6}.ldots span:nth-child(5){background:#ff914d}.ldots span:nth-child(6){background:#cb6ce6}
-.ldots span:nth-child(7){background:#7ed957}.ldots span:nth-child(8){background:#ff5757}.ldots span:nth-child(9){background:#5271ff}
-.scount{font-size:12px;color:var(--dim);font-weight:500}
+/* PROGRESS BAR */
+.pbar{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,10,11,.94);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);padding:16px 20px 12px;border-bottom:1px solid rgba(255,255,255,.04)}
+.ptop{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.logo-wrap{height:28px;display:flex;align-items:center}
+.logo-wrap svg{height:28px;width:auto}
+.scount{font-size:12px;color:var(--dim);font-weight:500;letter-spacing:.03em}
 .ptrack{width:100%;height:3px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden}
-.pfill{height:100%;background:linear-gradient(90deg,var(--blue),var(--green));border-radius:3px;transition:width .7s var(--e);width:0%}
+.pfill{height:100%;background:var(--blue);border-radius:3px;transition:width .7s var(--e);width:0%}
 
 /* FLOW */
 .fw{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:90px 20px 40px}
 .sc{display:none;flex-direction:column;align-items:center;width:100%;max-width:480px}
-.sc.on{display:flex;animation:si .45s var(--e) forwards}
-@keyframes si{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.sc.on{display:flex;animation:si .5s var(--e) forwards}
+@keyframes si{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
 
 /* TYPE */
+.tagline{font-size:15px;color:var(--muted);text-align:center;line-height:1.6;margin-bottom:32px;max-width:360px;font-weight:400}
 .st{font-family:var(--ff);font-size:26px;font-weight:500;text-align:center;line-height:1.3;margin-bottom:6px}
-.ss{font-size:14px;color:var(--muted);text-align:center;line-height:1.55;margin-bottom:28px;max-width:380px}
+.ss{font-size:14px;color:var(--muted);text-align:center;line-height:1.6;margin-bottom:28px;max-width:380px}
 
 /* OPTIONS */
 .opts{display:flex;flex-direction:column;gap:10px;width:100%;margin-bottom:28px}
 .opt{display:flex;align-items:center;gap:14px;background:var(--bg-card);border:1.5px solid rgba(255,255,255,.06);border-radius:var(--rs);padding:15px 16px;cursor:pointer;transition:all .25s var(--e);user-select:none}
-.opt:hover{background:var(--bg-card-h);border-color:rgba(255,255,255,.1)}
+.opt:hover{background:var(--bg-card-h);border-color:rgba(255,255,255,.10)}
 .opt.sel{border-color:var(--blue);background:var(--blue-g)}
 .oi{font-size:22px;width:36px;text-align:center;flex-shrink:0}
-.ot{flex:1}.ot h4{font-size:14px;font-weight:500}.ot p{font-size:12px;color:var(--muted);margin-top:1px}
-.oc,.ocm{width:20px;height:20px;border:2px solid rgba(255,255,255,.12);flex-shrink:0;position:relative;transition:all .25s var(--e)}
+.ot{flex:1}.ot h4{font-size:14px;font-weight:500}.ot p{font-size:12px;color:var(--muted);margin-top:2px}
+.oc,.ocm{width:20px;height:20px;border:2px solid rgba(255,255,255,.10);flex-shrink:0;position:relative;transition:all .25s var(--e)}
 .oc{border-radius:50%}.ocm{border-radius:5px}
 .opt.sel .oc,.opt.sel .ocm{background:var(--blue);border-color:var(--blue)}
-.opt.sel .oc::after,.opt.sel .ocm::after{content:'✓';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff}
+.opt.sel .oc::after,.opt.sel .ocm::after{content:'';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 12 12' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 6l3 3 5-5' stroke='white' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
 
 /* BUTTONS */
-.btn{width:100%;padding:15px;border:none;border-radius:50px;background:var(--blue);color:#fff;font-family:var(--fb);font-size:15px;font-weight:600;cursor:pointer;transition:all .25s var(--e);letter-spacing:.01em}
+.btn{width:100%;padding:16px;border:none;border-radius:65px;background:var(--blue);color:#fff;font-family:var(--fb);font-size:15px;font-weight:600;cursor:pointer;transition:all .25s var(--e);letter-spacing:.01em}
 .btn:hover{background:var(--blue-d);transform:translateY(-1px)}.btn:active{transform:translateY(0)}
-.btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
-.btn-dk{background:rgba(255,255,255,.08);color:var(--text)}.btn-dk:hover{background:rgba(255,255,255,.12)}
+.btn:disabled{opacity:.3;cursor:not-allowed;transform:none}
+.btn-sec{background:rgba(255,255,255,.07);color:var(--text)}.btn-sec:hover{background:rgba(255,255,255,.12)}
 
 /* FACT CARDS */
-.fc{width:100%;background:linear-gradient(135deg,rgba(59,181,255,.08),rgba(78,203,113,.06));border:1px solid rgba(59,181,255,.12);border-radius:var(--r);padding:28px 24px;text-align:center;margin-bottom:28px}
+.fc{width:100%;background:linear-gradient(135deg,rgba(43,160,255,.06),rgba(115,212,218,.04));border:1px solid rgba(43,160,255,.10);border-radius:var(--r);padding:28px 24px;text-align:center;margin-bottom:28px}
 .fe{font-size:40px;margin-bottom:12px}
-.fs{font-family:var(--ff);font-size:36px;font-weight:600;background:linear-gradient(90deg,var(--blue),var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px}
-.ft{font-size:14px;color:var(--muted);line-height:1.5}
+.fs{font-family:var(--ff);font-size:36px;font-weight:600;color:var(--blue);margin-bottom:8px}
+.ft{font-size:14px;color:var(--muted);line-height:1.55}
 
-/* PROOF */
-.pr{display:flex;gap:14px;justify-content:center;margin-bottom:28px;flex-wrap:wrap}
-.pb{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);background:rgba(255,255,255,.04);padding:8px 14px;border-radius:50px}
-.pb span{font-size:16px}
+/* APP INTRO CARDS */
+.app-intro{width:100%;text-align:center;margin-bottom:28px}
+.app-icon{width:80px;height:80px;border-radius:var(--r);margin:0 auto 20px;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,.3)}
+.app-icon img,.app-icon svg{width:100%;height:100%;display:block}
+.app-name{font-family:var(--ff);font-size:24px;font-weight:500;margin-bottom:8px}
+.app-desc{font-size:15px;color:var(--muted);line-height:1.6;max-width:360px;margin:0 auto 20px}
+.app-stat{display:inline-flex;align-items:center;gap:8px;background:rgba(43,160,255,.08);border:1px solid rgba(43,160,255,.12);border-radius:50px;padding:10px 20px;font-size:14px;font-weight:500;color:var(--blue)}
+.app-stat-cyan{background:rgba(115,212,218,.08);border-color:rgba(115,212,218,.12);color:var(--cyan)}
+.app-stat-green{background:rgba(94,185,31,.08);border-color:rgba(94,185,31,.12);color:var(--green)}
 
-/* LOADING */
-.lw{display:flex;flex-direction:column;align-items:center;gap:24px;width:100%}
-.orb{width:140px;height:140px;border-radius:50%;background:radial-gradient(circle at 40% 40%,var(--blue-g),rgba(78,203,113,.08),transparent 70%);border:2px solid rgba(59,181,255,.15);display:flex;align-items:center;justify-content:center;font-size:56px;animation:op 2s ease-in-out infinite;position:relative}
-.orb::after{content:'';position:absolute;inset:-8px;border-radius:50%;border:1px solid rgba(59,181,255,.08);animation:op 2s ease-in-out infinite .3s}
-@keyframes op{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.06);opacity:.8}}
-.ls{width:100%;display:flex;flex-direction:column;gap:14px}
-.li{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--bg-card);border-radius:var(--rs);border:1px solid rgba(255,255,255,.04);opacity:.3;transition:all .5s var(--e)}
-.li.on{opacity:1;border-color:rgba(59,181,255,.15);background:var(--blue-g)}
+/* TESTIMONIALS */
+.tq{width:100%;background:var(--bg-card);border:1px solid rgba(255,255,255,.06);border-radius:var(--rs);padding:20px;margin-bottom:24px;position:relative}
+.tq::before{content:'\201C';position:absolute;top:10px;left:16px;font-family:var(--ff);font-size:40px;color:rgba(255,255,255,.06);line-height:1}
+.tq-text{font-size:14px;line-height:1.6;color:var(--text);font-style:italic;margin-bottom:8px;padding-left:4px}
+.tq-author{font-size:12px;color:var(--dim);font-weight:500}
+
+/* PROOF BADGES */
+.pr{display:flex;gap:12px;justify-content:center;margin-bottom:24px;flex-wrap:wrap}
+.pb{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);background:rgba(255,255,255,.04);padding:8px 14px;border-radius:50px;font-weight:500}
+.pb span{font-size:15px}
+
+/* STATS ROW */
+.stats-row{display:flex;gap:12px;width:100%;margin-bottom:28px}
+.stat-card{flex:1;background:var(--bg-card);border:1px solid rgba(255,255,255,.06);border-radius:var(--rs);padding:16px 12px;text-align:center}
+.stat-num{font-family:var(--ff);font-size:24px;font-weight:600;margin-bottom:4px}
+.stat-num.c-blue{color:var(--blue)}.stat-num.c-cyan{color:var(--cyan)}.stat-num.c-green{color:var(--green)}
+.stat-label{font-size:11px;color:var(--muted);line-height:1.4}
+
+/* BRAIN NETWORK ANIMATION */
+.brain-vis{position:relative;width:200px;height:200px;margin:0 auto 24px}
+.brain-ring{position:absolute;border-radius:50%;border:1px solid rgba(43,160,255,.12)}
+.brain-ring-1{inset:0;animation:br-pulse 3s ease-in-out infinite}
+.brain-ring-2{inset:20px;border-color:rgba(115,212,218,.10);animation:br-pulse 3s ease-in-out infinite .5s}
+.brain-ring-3{inset:40px;border-color:rgba(43,160,255,.08);animation:br-pulse 3s ease-in-out infinite 1s}
+.brain-center{position:absolute;inset:55px;border-radius:50%;background:radial-gradient(circle,rgba(43,160,255,.12),rgba(115,212,218,.06),transparent 70%);display:flex;align-items:center;justify-content:center}
+.brain-center svg{width:48px;height:48px;opacity:.8}
+@keyframes br-pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.04);opacity:.7}}
+.brain-node{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--blue);animation:bn-glow 2s ease-in-out infinite}
+.brain-node:nth-child(2){top:10px;left:50%;background:var(--cyan);animation-delay:.3s}
+.brain-node:nth-child(3){top:50%;right:6px;background:var(--green);animation-delay:.6s}
+.brain-node:nth-child(4){bottom:10px;left:50%;background:var(--pink);animation-delay:.9s}
+.brain-node:nth-child(5){top:50%;left:6px;background:var(--yellow);animation-delay:1.2s}
+.brain-node:nth-child(6){top:24px;right:20px;background:var(--purple);animation-delay:1.5s}
+.brain-node:nth-child(7){bottom:24px;left:20px;background:var(--blue);animation-delay:1.8s}
+.brain-node:nth-child(8){top:24px;left:20px;background:var(--cyan);animation-delay:.4s}
+.brain-node:nth-child(9){bottom:24px;right:20px;background:var(--green);animation-delay:1.1s}
+@keyframes bn-glow{0%,100%{opacity:.4;transform:scale(1)}50%{opacity:1;transform:scale(1.6)}}
+.scan-ring{position:absolute;inset:-4px;border-radius:50%;border:2px solid transparent;border-top-color:var(--blue);animation:scan-rotate 2.5s linear infinite}
+@keyframes scan-rotate{to{transform:rotate(360deg)}}
+.authority{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:24px}
+.authority-badge{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:50px;background:rgba(43,160,255,.06);border:1px solid rgba(43,160,255,.10);font-size:13px;font-weight:600;color:var(--blue);letter-spacing:.02em}
+.authority-sub{font-size:12px;color:var(--dim);text-align:center;line-height:1.5;max-width:320px}
+
+/* LOADING STEPS */
+.ls{width:100%;display:flex;flex-direction:column;gap:12px}
+.li{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--bg-card);border-radius:var(--rs);border:1px solid rgba(255,255,255,.04);opacity:.3;transition:all .5s var(--e)}
+.li.on{opacity:1;border-color:rgba(43,160,255,.15);background:var(--blue-g)}
 .li.dn{opacity:.6}.li.dn .lic{color:var(--green)}
-.lic{font-size:18px;width:24px;text-align:center}.lil{font-size:13px;flex:1}
-.lsp{width:18px;height:18px;border:2px solid rgba(59,181,255,.2);border-top-color:var(--blue);border-radius:50%;animation:sp .8s linear infinite}
+.lic{font-size:16px;width:24px;text-align:center;flex-shrink:0}
+.lil{font-size:13px;flex:1;color:var(--muted)}
+.li.on .lil{color:var(--text)}
+.lsp{width:18px;height:18px;border:2px solid rgba(43,160,255,.2);border-top-color:var(--blue);border-radius:50%;animation:sp .8s linear infinite;flex-shrink:0}
 @keyframes sp{to{transform:rotate(360deg)}}
-.lck{color:var(--green);font-weight:700;font-size:14px}
+.lck{color:var(--green);font-weight:700;font-size:14px;flex-shrink:0}
 
-/* SCRATCH */
-.sz{width:100%;background:linear-gradient(135deg,#1a1a2e,#16213e);border:1px solid rgba(59,181,255,.12);border-radius:var(--r);padding:28px;text-align:center;margin-bottom:24px;overflow:hidden}
-.slb{font-size:13px;color:var(--muted);margin-bottom:12px;letter-spacing:.08em;text-transform:uppercase}
-.scw{position:relative;width:240px;height:80px;margin:0 auto;border-radius:10px;overflow:hidden;cursor:pointer}
-.srv{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(59,181,255,.15),rgba(78,203,113,.1));border:1px dashed rgba(59,181,255,.3);border-radius:10px}
-.sco{font-family:var(--ff);font-size:32px;font-weight:700;background:linear-gradient(90deg,var(--orange),#ffcf33);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.sov{position:absolute;inset:0;background:linear-gradient(135deg,#2a2a4a,#1e1e3a);border-radius:10px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:500;color:rgba(255,255,255,.7);cursor:pointer;transition:opacity .4s var(--e);z-index:2}
-.sov.rev{opacity:0;pointer-events:none}
-.sov::before{content:'✨';font-size:18px}
-.sh{font-size:12px;color:var(--dim);margin-top:12px}
-.pa{display:none;align-items:center;gap:6px;justify-content:center;margin-top:10px;font-size:13px;color:var(--green);font-weight:500}
-.pa.show{display:flex}
+/* GIFT BOX */
+.gift-wrap{width:100%;max-width:320px;margin:0 auto 28px;text-align:center}
+.gift-label{font-size:13px;color:var(--muted);margin-bottom:16px;letter-spacing:.06em;text-transform:uppercase;font-weight:500}
+.gift-box{position:relative;width:160px;height:140px;margin:0 auto;cursor:pointer}
+.gift-base{position:absolute;bottom:0;left:20px;right:20px;height:80px;background:linear-gradient(135deg,#1e3a5f,#162d4a);border-radius:12px;border:2px solid rgba(43,160,255,.2);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.gift-ribbon-v{position:absolute;left:50%;width:16px;margin-left:-8px;top:0;bottom:0;background:rgba(43,160,255,.2)}
+.gift-ribbon-h{position:absolute;top:50%;height:16px;margin-top:-8px;left:0;right:0;background:rgba(43,160,255,.2)}
+.gift-lid{position:absolute;top:0;left:10px;right:10px;height:40px;background:linear-gradient(135deg,#244c73,#1b3d5e);border-radius:10px 10px 0 0;border:2px solid rgba(43,160,255,.25);border-bottom:none;transition:all .6s var(--e);display:flex;align-items:center;justify-content:center;z-index:2}
+.gift-lid-ribbon{width:36px;height:36px;border-radius:50%;background:rgba(43,160,255,.3);border:2px solid rgba(43,160,255,.4)}
+.gift-box.opened .gift-lid{transform:translateY(-30px) rotateX(40deg) scale(.9);opacity:0}
+.gift-code{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .4s var(--e) .3s}
+.gift-box.opened .gift-code{opacity:1}
+.gift-code-text{font-family:var(--ff);font-size:28px;font-weight:700;color:var(--yellow);text-shadow:0 0 20px rgba(242,212,39,.3)}
+.gift-tap{font-size:13px;color:var(--dim);margin-top:16px;transition:all .3s var(--e)}
+.gift-tap.revealed{color:var(--green);font-weight:500}
+.gift-applied{display:none;align-items:center;gap:6px;justify-content:center;margin-top:10px;font-size:13px;color:var(--green);font-weight:500}
+.gift-applied.show{display:flex}
+
+/* CONFETTI */
+.confetti-wrap{position:fixed;inset:0;pointer-events:none;z-index:300;overflow:hidden}
+.confetti{position:absolute;width:8px;height:8px;border-radius:2px;top:-10px;animation:confetti-fall 2.5s ease-in forwards}
+@keyframes confetti-fall{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
 
 /* PLAN CARD */
-.pc{width:100%;background:var(--bg-card);border:1px solid rgba(255,255,255,.06);border-radius:var(--r);overflow:hidden;margin-bottom:16px}
-.ph{background:linear-gradient(135deg,rgba(59,181,255,.1),rgba(78,203,113,.06));padding:20px;text-align:center;border-bottom:1px solid rgba(255,255,255,.04)}
+.pc{width:100%;background:var(--bg-card);border:1px solid rgba(255,255,255,.06);border-radius:var(--r);overflow:hidden;margin-bottom:20px}
+.ph{background:linear-gradient(135deg,rgba(43,160,255,.08),rgba(115,212,218,.04));padding:20px;text-align:center;border-bottom:1px solid rgba(255,255,255,.04)}
 .ph h3{font-family:var(--ff);font-size:20px;font-weight:500;margin-bottom:4px}.ph p{font-size:13px;color:var(--muted)}
-.pis{padding:16px 20px;display:flex;flex-direction:column;gap:12px}
-.pi{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.4}
-.pic{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
-.pic-e{background:rgba(59,181,255,.12)}.pic-b{background:rgba(78,203,113,.12)}.pic-s{background:rgba(255,159,67,.12)}
+.pis{padding:16px 20px;display:flex;flex-direction:column;gap:14px}
+.pi{display:flex;align-items:center;gap:12px;font-size:13px;line-height:1.5}
+.pi-icon{width:40px;height:40px;border-radius:10px;overflow:hidden;flex-shrink:0}
+.pi-icon img,.pi-icon svg{width:100%;height:100%;display:block;object-fit:cover}
+
+/* PRICING TOGGLE */
+.price-toggle{display:flex;background:rgba(255,255,255,.06);border-radius:65px;padding:3px;margin-bottom:20px;width:100%}
+.price-opt{flex:1;padding:12px 16px;border-radius:65px;text-align:center;cursor:pointer;font-size:14px;font-weight:500;color:var(--muted);transition:all .3s var(--e);position:relative}
+.price-opt.active{background:var(--blue);color:#fff}
+.price-best{position:absolute;top:-10px;right:10px;font-size:9px;font-weight:700;background:var(--yellow);color:#000;padding:2px 8px;border-radius:50px;letter-spacing:.05em;text-transform:uppercase}
+
+/* PRICING */
+.prs{text-align:center;margin-bottom:8px;width:100%}
+.prw{font-size:14px;color:var(--dim);text-decoration:line-through;margin-bottom:2px}
+.prn{font-family:var(--ff);font-size:36px;font-weight:600}
+.prn small{font-size:16px;font-weight:400;color:var(--muted)}
+.prp{font-size:13px;color:var(--muted);margin-top:2px}
+
+/* FREE TRIAL BANNER */
+.free-trial{width:100%;text-align:center;background:linear-gradient(135deg,rgba(94,185,31,.08),rgba(43,160,255,.06));border:1px solid rgba(94,185,31,.15);border-radius:var(--rs);padding:14px 20px;margin-bottom:16px}
+.free-trial-text{font-size:16px;font-weight:600;color:var(--green)}
+.free-trial-sub{font-size:12px;color:var(--muted);margin-top:2px}
 
 /* TIMER */
 .tb{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:16px;font-size:13px;color:var(--orange);font-weight:500}
 
-/* PRICE */
-.prs{text-align:center;margin-bottom:20px;width:100%}
-.prw{font-size:14px;color:var(--dim);text-decoration:line-through;margin-bottom:2px}
-.prn{font-family:var(--ff);font-size:34px;font-weight:600}
-.prn small{font-size:16px;font-weight:400;color:var(--muted)}
-.prp{font-size:13px;color:var(--muted);margin-top:2px}
-
 /* TRUST */
 .tr{display:flex;gap:20px;justify-content:center;margin-top:16px;flex-wrap:wrap}
 .ti{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--dim)}
-.ti span{font-size:14px}
+.ti svg{width:14px;height:14px;opacity:.5}
 
-/* EXIT */
-.eo{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:20px}
+/* EXIT MODAL */
+.eo{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:20px}
 .eo.show{display:flex}
 .em{background:var(--bg-card);border:1px solid rgba(255,255,255,.08);border-radius:var(--r);padding:32px 28px;max-width:380px;width:100%;text-align:center;animation:si .3s var(--e)}
 .em .st{font-size:22px;margin-bottom:8px}.em .ss{margin-bottom:20px}
 .ebs{display:flex;flex-direction:column;gap:10px}
 
-@media(max-width:480px){.st{font-size:23px}.fs{font-size:30px}.orb{width:120px;height:120px;font-size:48px}}
+@media(max-width:480px){
+  .st{font-size:22px}
+  .fs{font-size:30px}
+  .tagline{font-size:14px}
+  .stats-row{gap:8px}
+  .stat-num{font-size:20px}
+  .brain-vis{width:160px;height:160px}
+  .brain-center{inset:45px}
+  .app-icon{width:64px;height:64px}
+}
 </style>
 </head>
 <body>
@@ -128,11 +201,12 @@ body{font-family:var(--fb);background:var(--bg);color:var(--text);overflow-x:hid
 <!-- PROGRESS BAR -->
 <div class="pbar">
   <div class="ptop">
-    <div class="logo">
-      <div class="ldots"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-      Mind Unlimited
+    <div class="logo-wrap">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 150" fill="none">
+        <g clip-path="url(#lc)"><path d="M43.62 41.13c11.34 0 20.53-9.19 20.53-20.53S54.96.07 43.62.07 23.09 9.26 23.09 20.6s9.19 20.53 20.53 20.53Z" fill="#73D4DA"/><path d="M20.53 75c11.34 0 20.53-9.19 20.53-20.53S31.87 33.94 20.53 33.94 0 43.13 0 54.47 9.19 75 20.53 75Z" fill="#FC97B8"/><path d="M20.53 116.06c11.34 0 20.53-9.19 20.53-20.53S31.87 75 20.53 75 0 84.19 0 95.53s9.19 20.53 20.53 20.53Z" fill="#2BA0FF"/><path d="M43.62 149.93c11.34 0 20.53-9.19 20.53-20.53s-9.19-20.53-20.53-20.53-20.53 9.19-20.53 20.53 9.19 20.53 20.53 20.53Z" fill="#C95710"/><path d="M92.38 41.13c11.34 0 20.53-9.19 20.53-20.53S103.72.07 92.38.07 71.85 9.26 71.85 20.6s9.19 20.53 20.53 20.53Z" fill="#E3E70E"/><path d="M115.47 75c11.34 0 20.53-9.19 20.53-20.53s-9.19-20.53-20.53-20.53S94.94 43.13 94.94 54.47 104.13 75 115.47 75Z" fill="#C95710"/><path d="M115.47 116.06c11.34 0 20.53-9.19 20.53-20.53S126.81 75 115.47 75s-20.53 9.19-20.53 20.53 9.19 20.53 20.53 20.53Z" fill="#2BA0FF"/><path d="M92.38 149.93c11.34 0 20.53-9.19 20.53-20.53s-9.19-20.53-20.53-20.53-20.53 9.19-20.53 20.53 9.19 20.53 20.53 20.53Z" fill="#5EB91F"/></g><path d="M241.24 118V32.2h25.68l20.04 53.4 19.8-53.4h25.2V118h-19.32V57.76L288.88 118h-6.36l-23.88-60.24V118h-17.4Zm107.06 0V55.24h17.28V118h-17.28Zm8.52-71.28c-5.52 0-9.84-4.08-9.84-9.48s4.32-9.48 9.84-9.48 9.96 4.08 9.96 9.48-4.32 9.48-9.96 9.48Zm23.55 71.28V55.24h17.4v9.96c3.12-6.24 9.96-11.4 20.4-11.4 12.36 0 21.12 7.44 21.12 24.24V118h-17.4V80.56c0-8.52-3.36-12.6-11.04-12.6-7.44 0-13.08 4.56-13.08 13.8V118h-17.4Zm96.15 1.32c-15.24 0-27.24-10.92-27.24-31.8v-.96c0-20.64 11.88-32.76 27.6-32.76 10.08 0 16.32 4.44 19.8 10.8V26.8h17.28V118h-17.28v-10.44c-3.24 6.36-10.92 11.76-20.16 11.76Zm5.16-13.56c9.12 0 15.48-6.12 15.48-18.84v-.96c0-12.48-5.52-18.84-15-18.84-9.72 0-15.12 6.6-15.12 19.08v.96c0 12.48 6 18.6 14.64 18.6Z" fill="white"/><path d="M586.48 118.84c-19.32 0-30.72-11.04-30.72-31.56V32.2h6.6v54.36c0 18.36 8.28 26.64 24.24 26.64 16.44 0 24.72-7.92 24.72-28.2V32.2h6.72v53.76c0 20.52-10.2 32.88-31.56 32.88Zm49.29-.84V55.24h6.36v12.24c2.88-6.84 11.04-13.2 22.2-13.2 13.32 0 22.32 7.2 22.32 25.08V118h-6.36V79c0-13.32-6.24-19.2-17.4-19.2-10.44 0-20.76 6.96-20.76 20.16V118h-6.36Zm69-0V25.24h6.48V118h-6.48Zm25.4 0V55.24h6.36V118h-6.36Zm3.12-76.2c-2.52 0-4.56-2.04-4.56-4.56 0-2.4 2.04-4.44 4.56-4.44s4.44 2.04 4.44 4.44c0 2.52-1.92 4.56-4.44 4.56Zm21.93 76.2V55.24h6.36v12.24c2.88-6.84 7.44-13.2 17.64-13.2s16.2 3.96 18.84 14.08c3.96-8.88 12.84-14.04 22.32-14.04 12.12 0 21 6.6 21 24.48V118h-6.36V78.4c0-13.32-5.64-18.6-15.72-18.6-9.6 0-19.44 6.84-19.44 19.92V118h-6.36V78.4c0-13.32-5.64-18.6-15.72-18.6-9.6 0-19.44 6.84-19.44 19.92V118h-6.36Zm107.55 0V55.24h6.36V118h-6.36Zm3.12-76.2c-2.52 0-4.56-2.04-4.56-4.56 0-2.4 2.04-4.44 4.56-4.44s4.44 2.04 4.44 4.44c0 2.52-1.92 4.56-4.44 4.56Zm39.69 76.84c-9.96 0-15.36-5.88-15.36-15.96V60.64h-9.24v-5.4h9.24V40.96h6.36v14.28h16.44v5.4h-16.44v41.76c0 7.56 3.6 11.04 9.36 11.04 3.24 0 5.76-.6 7.92-1.32v5.4c-2.04.72-4.44 1.32-8.28 1.32Zm46.08.12c-18.12 0-29.76-12.84-29.76-31.68v-.96c0-18.96 12-32.04 28.8-32.04 15.12 0 27.48 9.84 27.48 30.6v2.28h-49.68c.24 16.8 8.28 26.4 23.16 26.4 10.44 0 17.52-4.32 19.68-13.08h6.36c-2.64 12-12.6 18.48-26.04 18.48Zm-22.92-36.96h42.84c-.6-15.24-8.64-22.32-20.88-22.32-12.12 0-20.76 8.64-21.96 22.32Zm86.57 36.96c-15.96 0-28.2-11.52-28.2-31.44v-.96c0-19.32 12.6-32.28 29.16-32.28 12.36 0 19.32 7.08 22.92 14.88V25.24h6.36V118h-6.36v-14.52c-3.36 7.56-12.12 15.48-23.88 15.48Zm.6-5.4c12.72 0 23.4-9.24 23.4-26.52v-.96c0-17.28-9.36-26.4-22.44-26.4-13.44 0-23.16 9.72-23.16 26.64v.96c0 17.16 9.72 26.28 22.2 26.28Z" fill="white"/><line x1="188" y1="2" x2="188" y2="148" stroke="white" stroke-width="4" stroke-linecap="round"/><defs><clipPath id="lc"><rect width="136" height="149.86" fill="white" transform="translate(0 .07)"/></clipPath></defs>
+      </svg>
     </div>
-    <span class="scount" id="stepCount">1 of 12</span>
+    <span class="scount" id="stepCount">1 of 14</span>
   </div>
   <div class="ptrack"><div class="pfill" id="pFill"></div></div>
 </div>
@@ -141,6 +215,7 @@ body{font-family:var(--fb);background:var(--bg);color:var(--text);overflow-x:hid
 
   <!-- S1: Primary Goal -->
   <div class="sc on" id="s1">
+    <div class="tagline">Think clearly, feel calmer and become more knowledgeable.<br>One membership. Three powerful apps.</div>
     <div class="st">What's your #1 goal?</div>
     <div class="ss">We'll personalize your Mind Unlimited experience based on what matters most to you.</div>
     <div class="opts" data-single="1">
@@ -153,20 +228,42 @@ body{font-family:var(--fb);background:var(--bg);color:var(--text);overflow-x:hid
     <button class="btn" disabled onclick="go()">Continue</button>
   </div>
 
-  <!-- S2: Fact Interstitial (dynamic based on goal) -->
+  <!-- S2: Fact Interstitial + Testimonial -->
   <div class="sc" id="s2">
     <div class="fc">
       <div class="fe">🧠</div>
       <div class="fs" id="f1s">87%</div>
       <div class="ft" id="f1t">of adults say they wish they could improve their focus — yet only 12% actively train their brain.</div>
     </div>
+    <div class="tq" id="tq1">
+      <div class="tq-text" id="tq1t">I feel sharper at work and can actually remember names now.</div>
+      <div class="tq-author" id="tq1a">— Sarah T.</div>
+    </div>
     <div class="st">You're already ahead.</div>
     <div class="ss">The fact that you're here puts you in the top percentile of people who actually do something about it.</div>
     <button class="btn" onclick="go()">That's me — let's go</button>
   </div>
 
-  <!-- S3: Multi-select improvements -->
+  <!-- S3: Elevate App Intro -->
   <div class="sc" id="s3">
+    <div class="app-intro">
+      <div class="app-icon"><img src="assets/elevate-icon.png" alt="Elevate"></div>
+      <div class="app-name">Elevate</div>
+      <div class="app-desc">Sharpen memory, vocab, math, and more in minutes a day.</div>
+      <div class="app-stat">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.8 3.8 14l.8-4.7L1.2 6l4.7-.7L8 1z" fill="currentColor"/></svg>
+        93% report feeling mentally stronger
+      </div>
+    </div>
+    <div class="tq">
+      <div class="tq-text">After just two weeks of daily exercises, I noticed a real difference in my focus during meetings.</div>
+      <div class="tq-author">— Mark D., Product Manager</div>
+    </div>
+    <button class="btn" onclick="go()">Continue</button>
+  </div>
+
+  <!-- S4: Multi-select improvements -->
+  <div class="sc" id="s4">
     <div class="st">What would you like to improve?</div>
     <div class="ss">Select all that apply — this helps us tailor your training across all 3 apps.</div>
     <div class="opts" data-multi="1">
@@ -180,20 +277,28 @@ body{font-family:var(--fb);background:var(--bg);color:var(--text);overflow-x:hid
     <button class="btn" disabled onclick="go()">Continue</button>
   </div>
 
-  <!-- S4: Fact #2 -->
-  <div class="sc" id="s4">
-    <div class="fc">
-      <div class="fe">💡</div>
-      <div class="fs">5 min/day</div>
-      <div class="ft">That's all it takes. Research shows short, consistent brain training sessions outperform long, infrequent ones by 3×.</div>
+  <!-- S5: Balance App Intro -->
+  <div class="sc" id="s5">
+    <div class="app-intro">
+      <div class="app-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none"><rect width="96" height="96" rx="20" fill="white"/><path d="M65.71 48c-.15.2-8.49 8.28-18.82 2.67C36.86 45.22 30.52 48 30.41 47.99V80h21.22c4.98 0 9.75-2.03 13.27-5.64a19.59 19.59 0 005.5-13.62c.01-4.69-1.65-9.22-4.68-12.73Z" fill="#73D4DA"/><path d="M70.4 35.28a19.59 19.59 0 00-5.5-13.63A18.84 18.84 0 0051.63 16H30.41v26.73V47.98c.17-.22 8.98-9.49 19.31-3.87 9.84 5.34 15.67 3.86 15.97 3.88a19.22 19.22 0 004.68-12.73l.03.02Z" fill="#2BA0FF"/><path d="M30.4 47.99s5.95.32 16.05 5.8c10.42 5.67 19.27-5.8 19.27-5.8s-5.96-.31-16.05-5.79C39.25 36.53 30.4 47.99 30.4 47.99Z" fill="#006A7A"/></svg>
+      </div>
+      <div class="app-name">Balance</div>
+      <div class="app-desc">Improve sleep, stress, and focus with personalized meditation.</div>
+      <div class="app-stat app-stat-cyan">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.8 3.8 14l.8-4.7L1.2 6l4.7-.7L8 1z" fill="currentColor"/></svg>
+        95% report feeling less stressed
+      </div>
     </div>
-    <div class="st">Small habits, big results.</div>
-    <div class="ss">Mind Unlimited is designed around sessions you can do in the time it takes to wait for your coffee.</div>
+    <div class="tq">
+      <div class="tq-text">I used to lie awake for hours. Balance helped me build a routine that actually works.</div>
+      <div class="tq-author">— Elena V., Teacher</div>
+    </div>
     <button class="btn" onclick="go()">Continue</button>
   </div>
 
-  <!-- S5: Training frequency -->
-  <div class="sc" id="s5">
+  <!-- S6: Training frequency -->
+  <div class="sc" id="s6">
     <div class="st">How often do you currently train your mind?</div>
     <div class="ss">No wrong answers — this helps calibrate your starting level.</div>
     <div class="opts" data-single="1">
@@ -204,12 +309,37 @@ body{font-family:var(--fb);background:var(--bg);color:var(--text);overflow-x:hid
     <button class="btn" disabled onclick="go()">Continue</button>
   </div>
 
-  <!-- S6: Social Proof -->
-  <div class="sc" id="s6">
+  <!-- S7: Spark App Intro -->
+  <div class="sc" id="s7">
+    <div class="app-intro">
+      <div class="app-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 97" fill="none"><rect y=".5" width="96" height="96" rx="20" fill="white"/><path d="M74.89 23.89a2.6 2.6 0 013.15 2.17l2.59 14.57a2.6 2.6 0 01-2.2 2.96l-23.27 4.19a2.6 2.6 0 01-2.95-2.17l-2.59-14.57a2.6 2.6 0 012.2-2.96l23.07-4.19Z" fill="#73D4DA"/><path d="M82.98 59.82a2.6 2.6 0 01-.3 3.83l-11.25 8.54a2.6 2.6 0 01-3.67-.35L52.39 54.67a2.6 2.6 0 01.3-3.83l11.24-8.54a2.6 2.6 0 013.67.35l15.38 17.17Z" fill="#2BA0FF"/><path d="M56.09 84.84a2.6 2.6 0 01-3.45-.65L38.81 81.47a2.6 2.6 0 01-1.6-3.49l8.03-22.37a2.6 2.6 0 013.45.65l13.84 5.03a2.6 2.6 0 011.6 3.49l-8.04 22.06Z" fill="#C8A9FC"/><path d="M21.11 73.91a2.6 2.6 0 01-3.15-2.17l-2.59-14.57a2.6 2.6 0 012.2-2.97l23.27-4.19a2.6 2.6 0 012.95 2.17l2.59 14.57a2.6 2.6 0 01-2.2 2.97l-23.07 4.19Z" fill="#5EB91F"/><path d="M13.02 37.98a2.6 2.6 0 01.3-3.83l11.24-8.54a2.6 2.6 0 013.67.35l15.24 17.17a2.6 2.6 0 01-.3 3.83L31.93 55.5a2.6 2.6 0 01-3.67-.35L13.02 37.98Z" fill="#F2D427"/><path d="M39.91 12.96a2.6 2.6 0 013.45.65l13.84 5.03a2.6 2.6 0 011.6 3.49l-8.03 22.37a2.6 2.6 0 01-3.45-.65l-13.84-5.03a2.6 2.6 0 01-1.6-3.49l8.03-22.37Z" fill="#FC97B8"/></svg>
+      </div>
+      <div class="app-name">Spark</div>
+      <div class="app-desc">Learn something new, one puzzle at a time.</div>
+      <div class="app-stat app-stat-green">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.8 3.8 14l.8-4.7L1.2 6l4.7-.7L8 1z" fill="currentColor"/></svg>
+        93% report learning something new
+      </div>
+    </div>
+    <div class="tq">
+      <div class="tq-text">I've learned more in 3 months with Spark than I did in a year of podcasts.</div>
+      <div class="tq-author">— David K., Engineer</div>
+    </div>
+    <button class="btn" onclick="go()">Continue</button>
+  </div>
+
+  <!-- S8: Social Proof + Stats -->
+  <div class="sc" id="s8">
     <div class="fc">
       <div class="fe">🌎</div>
       <div class="fs">50M+</div>
       <div class="ft">people have trained with Elevate and Balance — from over 150 countries.</div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-num c-cyan">95%</div><div class="stat-label">feel less stressed</div></div>
+      <div class="stat-card"><div class="stat-num c-blue">93%</div><div class="stat-label">feel mentally stronger</div></div>
+      <div class="stat-card"><div class="stat-num c-green">93%</div><div class="stat-label">learned something new</div></div>
     </div>
     <div class="pr">
       <div class="pb"><span>🏆</span> Apple App of the Year</div>
@@ -220,8 +350,8 @@ body{font-family:var(--fb);background:var(--bg);color:var(--text);overflow-x:hid
     <button class="btn" onclick="go()">Continue</button>
   </div>
 
-  <!-- S7: Age -->
-  <div class="sc" id="s7">
+  <!-- S9: Age -->
+  <div class="sc" id="s9">
     <div class="st">What's your age range?</div>
     <div class="ss">We adjust difficulty and content recommendations based on cognitive stage.</div>
     <div class="opts" data-single="1">
@@ -234,8 +364,8 @@ body{font-family:var(--fb);background:var(--bg);color:var(--text);overflow-x:hid
     <button class="btn" disabled onclick="go()">Continue</button>
   </div>
 
-  <!-- S8: Time preference -->
-  <div class="sc" id="s8">
+  <!-- S10: Time preference -->
+  <div class="sc" id="s10">
     <div class="st">When do you prefer to train?</div>
     <div class="ss">We'll schedule reminders at your optimal time.</div>
     <div class="opts" data-single="1">
@@ -246,77 +376,151 @@ body{font-family:var(--fb);background:var(--bg);color:var(--text);overflow-x:hid
     <button class="btn" disabled onclick="go()">Continue</button>
   </div>
 
-  <!-- S9: Fact #3 + CTA to build plan -->
-  <div class="sc" id="s9">
+  <!-- S11: Outcomes + Build Plan -->
+  <div class="sc" id="s11">
     <div class="fc">
       <div class="fe">📊</div>
       <div class="fs">93%</div>
       <div class="ft">of Mind Unlimited members report feeling mentally stronger within just 2 weeks of daily use.</div>
     </div>
+    <div class="tq">
+      <div class="tq-text">I used to feel overwhelmed daily. Now I have tools to reset in minutes. Mind Unlimited changed everything.</div>
+      <div class="tq-author">— James R., Consultant</div>
+    </div>
     <div class="st">Real results, fast.</div>
-    <div class="ss">And with 3 apps working together — brain training, meditation, and knowledge — you're covering all the bases.</div>
+    <div class="ss">With 3 apps working together — brain training, meditation, and knowledge — you're covering all the bases.</div>
     <button class="btn" onclick="go()">Build my plan</button>
   </div>
 
-  <!-- S10: Loading / Analysis -->
-  <div class="sc" id="s10">
-    <div class="lw">
-      <div class="orb">🧠</div>
-      <div class="st">Building your personalized plan…</div>
-      <div class="ss" style="margin-bottom:16px">Analyzing your responses across all 3 apps.</div>
-      <div class="ls">
-        <div class="li" id="l1"><span class="lic">🎯</span><span class="lil">Mapping your goals to Elevate exercises…</span><div class="lsp" id="l1s"></div></div>
-        <div class="li" id="l2"><span class="lic">🧘</span><span class="lil">Selecting Balance meditations for you…</span><div class="lsp" id="l2s" style="display:none"></div></div>
-        <div class="li" id="l3"><span class="lic">⚡</span><span class="lil">Curating Spark content to your interests…</span><div class="lsp" id="l3s" style="display:none"></div></div>
-        <div class="li" id="l4"><span class="lic">📋</span><span class="lil">Generating your daily schedule…</span><div class="lsp" id="l4s" style="display:none"></div></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- S11: Scratch Card -->
-  <div class="sc" id="s11">
-    <div class="st">🎉 Your plan is ready!</div>
-    <div class="ss">Before we continue — we have something special for you.</div>
-    <div class="sz">
-      <div class="slb">🎁 Scratch to reveal your reward</div>
-      <div class="scw" onclick="reveal()">
-        <div class="srv"><span class="sco">MIND40</span></div>
-        <div class="sov" id="sov">Tap to scratch</div>
-      </div>
-      <div class="sh" id="shint">Tap to see what you've unlocked</div>
-      <div class="pa" id="pa">✅ Code auto-applied at checkout</div>
-    </div>
-    <button class="btn" id="sbtn" disabled onclick="go()">See my personalized plan</button>
-  </div>
-
-  <!-- S12: Plan Summary + Checkout CTA -->
+  <!-- S12: Loading / Analysis (Clinical-Grade) -->
   <div class="sc" id="s12">
+    <div class="brain-vis">
+      <div class="scan-ring"></div>
+      <div class="brain-ring brain-ring-1"></div>
+      <div class="brain-ring brain-ring-2"></div>
+      <div class="brain-ring brain-ring-3"></div>
+      <div class="brain-node" style="top:10px;left:50%"></div>
+      <div class="brain-node" style="top:30px;right:16px"></div>
+      <div class="brain-node" style="top:50%;right:4px"></div>
+      <div class="brain-node" style="bottom:30px;right:16px"></div>
+      <div class="brain-node" style="bottom:10px;left:50%"></div>
+      <div class="brain-node" style="bottom:30px;left:16px"></div>
+      <div class="brain-node" style="top:50%;left:4px"></div>
+      <div class="brain-node" style="top:30px;left:16px"></div>
+      <div class="brain-center">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M24 4C12.95 4 4 12.95 4 24s8.95 20 20 20 20-8.95 20-20S35.05 4 24 4Zm0 36c-8.84 0-16-7.16-16-16S15.16 8 24 8s16 7.16 16 16-7.16 16-16 16Z" fill="rgba(43,160,255,.15)"/><circle cx="24" cy="18" r="3" fill="#73D4DA"/><circle cx="18" cy="26" r="2.5" fill="#FC97B8"/><circle cx="30" cy="26" r="2.5" fill="#2BA0FF"/><circle cx="24" cy="32" r="2" fill="#5EB91F"/><circle cx="28" cy="20" r="1.5" fill="#F2D427"/><line x1="24" y1="18" x2="18" y2="26" stroke="rgba(43,160,255,.2)" stroke-width="1"/><line x1="24" y1="18" x2="30" y2="26" stroke="rgba(115,212,218,.2)" stroke-width="1"/><line x1="18" y1="26" x2="24" y2="32" stroke="rgba(252,151,184,.2)" stroke-width="1"/><line x1="30" y1="26" x2="24" y2="32" stroke="rgba(94,185,31,.2)" stroke-width="1"/></svg>
+      </div>
+    </div>
+    <div class="st">Building your personalized plan…</div>
+    <div class="ss" style="margin-bottom:16px">Analyzing your responses across all 3 apps.</div>
+    <div class="authority">
+      <div class="authority-badge">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 0L10 4.5H15L11 7.5L12.5 12.5L8 9.5L3.5 12.5L5 7.5L1 4.5H6L8 0Z" fill="currentColor"/></svg>
+        Backed by Science
+      </div>
+      <div class="authority-sub">Formulated alongside cognitive experts and neuroscientists.</div>
+    </div>
+    <div class="ls">
+      <div class="li" id="l1"><span class="lic">🎯</span><span class="lil">Mapping your goals to Elevate exercises…</span><div class="lsp" id="l1s"></div></div>
+      <div class="li" id="l2"><span class="lic">🧘</span><span class="lil">Selecting Balance meditations for you…</span><div class="lsp" id="l2s" style="display:none"></div></div>
+      <div class="li" id="l3"><span class="lic">⚡</span><span class="lil">Curating Spark content to your interests…</span><div class="lsp" id="l3s" style="display:none"></div></div>
+      <div class="li" id="l4"><span class="lic">📋</span><span class="lil">Generating your daily schedule…</span><div class="lsp" id="l4s" style="display:none"></div></div>
+    </div>
+  </div>
+
+  <!-- S13: Gift Reveal -->
+  <div class="sc" id="s13">
+    <div class="st">Your plan is ready!</div>
+    <div class="ss">Before we continue — we have something special for you.</div>
+    <div class="gift-wrap">
+      <div class="gift-label">Tap to reveal your reward</div>
+      <div class="gift-box" id="giftBox" onclick="revealGift()">
+        <div class="gift-lid">
+          <div class="gift-lid-ribbon"></div>
+        </div>
+        <div class="gift-base">
+          <div class="gift-ribbon-v"></div>
+          <div class="gift-ribbon-h"></div>
+          <div class="gift-code"><span class="gift-code-text">MIND40</span></div>
+        </div>
+      </div>
+      <div class="gift-tap" id="giftTap">Tap the gift to see what you've unlocked</div>
+      <div class="gift-applied" id="giftApplied">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="8" fill="#5EB91F"/><path d="M4.5 8l2.5 2.5 4.5-4.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+        40% off — code auto-applied at checkout
+      </div>
+    </div>
+    <button class="btn" id="giftBtn" disabled onclick="go()">See my personalized plan</button>
+  </div>
+
+  <!-- S14: Plan Summary + Checkout -->
+  <div class="sc" id="s14">
     <div class="tb">
-      <span>⏳</span>
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M8 4v4.5l3 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg>
       <span>Offer reserved for <strong id="timer">14:59</strong></span>
     </div>
+
     <div class="pc">
       <div class="ph">
         <h3>Your Mind Unlimited Plan</h3>
         <p>Personalized for your goals</p>
       </div>
       <div class="pis">
-        <div class="pi"><div class="pic pic-e">🧠</div><div><strong>Elevate</strong> — Focus & memory training calibrated to your level</div></div>
-        <div class="pi"><div class="pic pic-b">🧘</div><div><strong>Balance</strong> — Personalized meditation sessions for stress relief</div></div>
-        <div class="pi"><div class="pic pic-s">⚡</div><div><strong>Spark</strong> — Daily learning puzzles matched to your interests</div></div>
+        <div class="pi">
+          <div class="pi-icon"><img src="assets/elevate-icon.png" alt="Elevate"></div>
+          <div><strong>Elevate</strong> — Focus & memory training calibrated to your level</div>
+        </div>
+        <div class="pi">
+          <div class="pi-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none"><rect width="96" height="96" rx="20" fill="white"/><path d="M65.71 48c-.15.2-8.49 8.28-18.82 2.67C36.86 45.22 30.52 48 30.41 47.99V80h21.22c4.98 0 9.75-2.03 13.27-5.64a19.59 19.59 0 005.5-13.62c.01-4.69-1.65-9.22-4.68-12.73Z" fill="#73D4DA"/><path d="M70.4 35.28a19.59 19.59 0 00-5.5-13.63A18.84 18.84 0 0051.63 16H30.41v26.73V47.98c.17-.22 8.98-9.49 19.31-3.87 9.84 5.34 15.67 3.86 15.97 3.88a19.22 19.22 0 004.68-12.73l.03.02Z" fill="#2BA0FF"/><path d="M30.4 47.99s5.95.32 16.05 5.8c10.42 5.67 19.27-5.8 19.27-5.8s-5.96-.31-16.05-5.79C39.25 36.53 30.4 47.99 30.4 47.99Z" fill="#006A7A"/></svg>
+          </div>
+          <div><strong>Balance</strong> — Personalized meditation for stress relief & sleep</div>
+        </div>
+        <div class="pi">
+          <div class="pi-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 97" fill="none"><rect y=".5" width="96" height="96" rx="20" fill="white"/><path d="M74.89 23.89a2.6 2.6 0 013.15 2.17l2.59 14.57a2.6 2.6 0 01-2.2 2.96l-23.27 4.19a2.6 2.6 0 01-2.95-2.17l-2.59-14.57a2.6 2.6 0 012.2-2.96l23.07-4.19Z" fill="#73D4DA"/><path d="M82.98 59.82a2.6 2.6 0 01-.3 3.83l-11.25 8.54a2.6 2.6 0 01-3.67-.35L52.39 54.67a2.6 2.6 0 01.3-3.83l11.24-8.54a2.6 2.6 0 013.67.35l15.38 17.17Z" fill="#2BA0FF"/><path d="M56.09 84.84a2.6 2.6 0 01-3.45-.65L38.81 81.47a2.6 2.6 0 01-1.6-3.49l8.03-22.37a2.6 2.6 0 013.45.65l13.84 5.03a2.6 2.6 0 011.6 3.49l-8.04 22.06Z" fill="#C8A9FC"/><path d="M21.11 73.91a2.6 2.6 0 01-3.15-2.17l-2.59-14.57a2.6 2.6 0 012.2-2.97l23.27-4.19a2.6 2.6 0 012.95 2.17l2.59 14.57a2.6 2.6 0 01-2.2 2.97l-23.07 4.19Z" fill="#5EB91F"/><path d="M13.02 37.98a2.6 2.6 0 01.3-3.83l11.24-8.54a2.6 2.6 0 013.67.35l15.24 17.17a2.6 2.6 0 01-.3 3.83L31.93 55.5a2.6 2.6 0 01-3.67-.35L13.02 37.98Z" fill="#F2D427"/><path d="M39.91 12.96a2.6 2.6 0 013.45.65l13.84 5.03a2.6 2.6 0 011.6 3.49l-8.03 22.37a2.6 2.6 0 01-3.45-.65l-13.84-5.03a2.6 2.6 0 01-1.6-3.49l8.03-22.37Z" fill="#FC97B8"/></svg>
+          </div>
+          <div><strong>Spark</strong> — Daily learning puzzles matched to your interests</div>
+        </div>
       </div>
     </div>
-    <div class="prs">
+
+    <!-- Pricing Toggle -->
+    <div class="price-toggle" id="priceToggle">
+      <div class="price-opt" data-plan="monthly" onclick="setPlan('monthly')">Monthly</div>
+      <div class="price-opt active" data-plan="annual" onclick="setPlan('annual')">
+        Annual
+        <span class="price-best">Best Value</span>
+      </div>
+    </div>
+
+    <div class="prs" id="priceDisplay">
       <div class="prw">$99.99/year</div>
       <div class="prn">$59.99<small>/year</small></div>
-      <div class="prp">That's just $4.99/mo — less than a single coffee ☕</div>
+      <div class="prp">That's just $4.99/mo — less than a single coffee</div>
     </div>
-    <button class="btn" onclick="checkout()" style="margin-bottom:10px">Start My Free Trial — $0.00 today</button>
-    <div style="text-align:center;font-size:12px;color:var(--dim);margin-bottom:8px">7 days free. Cancel anytime before your trial ends.</div>
+
+    <!-- Free Trial Banner -->
+    <div class="free-trial">
+      <div class="free-trial-text">Your first 7 days are completely free</div>
+      <div class="free-trial-sub">Cancel anytime before your trial ends — no charge.</div>
+    </div>
+
+    <button class="btn" onclick="checkout()" style="margin-bottom:12px">Start My Free Trial — $0.00 today</button>
+    <div style="text-align:center;font-size:12px;color:var(--dim);margin-bottom:8px">7 days free, then your selected plan begins.</div>
     <div class="tr">
-      <div class="ti"><span>🔒</span> 256-bit SSL</div>
-      <div class="ti"><span>💳</span> Stripe secured</div>
-      <div class="ti"><span>❌</span> Cancel in 2 taps</div>
+      <div class="ti">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="3" y="7" width="10" height="8" rx="2" stroke="currentColor" stroke-width="1.2" fill="none"/><path d="M5 7V5a3 3 0 016 0v2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" fill="none"/></svg>
+        256-bit SSL
+      </div>
+      <div class="ti">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="1" y="3" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.2" fill="none"/><line x1="1" y1="7" x2="15" y2="7" stroke="currentColor" stroke-width="1.2"/></svg>
+        Stripe secured
+      </div>
+      <div class="ti">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.2" fill="none"/><path d="M5 5l6 6M11 5l-6 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        Cancel in 2 taps
+      </div>
     </div>
   </div>
 
@@ -329,20 +533,30 @@ body{font-family:var(--fb);background:var(--bg);color:var(--text);overflow-x:hid
     <div class="ss">Are you sure you want to leave? Your personalized results won't be saved.</div>
     <div class="ebs">
       <button class="btn" onclick="ce()">Keep building my plan</button>
-      <button class="btn btn-dk" onclick="ce();document.getElementById('eo').remove()">I'll come back later</button>
+      <button class="btn btn-sec" onclick="ce();document.getElementById('eo').remove()">I'll come back later</button>
     </div>
   </div>
 </div>
 
+<!-- CONFETTI CONTAINER -->
+<div class="confetti-wrap" id="confettiWrap"></div>
+
 <script>
-let cur=1,tot=12;
-function up(){document.getElementById('pFill').style.width=(cur/tot*100)+'%';document.getElementById('stepCount').textContent=cur+' of '+tot}
+let cur=1,tot=14;
+
+function up(){
+  document.getElementById('pFill').style.width=(cur/tot*100)+'%';
+  document.getElementById('stepCount').textContent=cur+' of '+tot;
+}
+
 function go(){
-  const c=document.getElementById('s'+cur);c.classList.remove('on');c.style.display='none';
+  const c=document.getElementById('s'+cur);
+  c.classList.remove('on');c.style.display='none';
   cur++;up();
-  const n=document.getElementById('s'+cur);n.style.display='flex';void n.offsetWidth;n.classList.add('on');
+  const n=document.getElementById('s'+cur);
+  n.style.display='flex';void n.offsetWidth;n.classList.add('on');
   window.scrollTo({top:0,behavior:'smooth'});
-  if(cur===10)runLoad();
+  if(cur===12)runLoad();
 }
 
 // Option selection
@@ -359,7 +573,7 @@ document.querySelectorAll('.opts').forEach(g=>{
   });
 });
 
-// Dynamic facts
+// Dynamic facts & testimonials based on goal
 document.querySelectorAll('#s1 .opt').forEach(o=>{
   o.addEventListener('click',()=>setTimeout(()=>{
     const v=document.querySelector('#s1 .opt.sel')?.dataset.v;
@@ -372,33 +586,110 @@ document.querySelectorAll('#s1 .opt').forEach(o=>{
     }[v]||{s:'87%',t:'of adults wish they could improve their focus — yet only 12% actively train their brain.'};
     document.getElementById('f1s').textContent=f.s;
     document.getElementById('f1t').textContent=f.t;
+
+    // Goal-matched testimonials
+    const tq={
+      focus:{t:'I feel sharper at work and can actually remember names now.',a:'— Sarah T.'},
+      stress:{t:'I used to feel overwhelmed daily. Now I have tools to reset in minutes.',a:'— James R.'},
+      memory:{t:'My memory has improved dramatically. I no longer forget why I walked into a room.',a:'— Patricia M.'},
+      sleep:{t:'I finally fall asleep without racing thoughts. Balance changed my nights.',a:'— Maria L.'},
+      learn:{t:"I've learned more in 3 months with Spark than I did in a year of podcasts.",a:'— David K.'}
+    }[v]||{t:'I feel sharper at work and can actually remember names now.',a:'— Sarah T.'};
+    document.getElementById('tq1t').textContent=tq.t;
+    document.getElementById('tq1a').textContent=tq.a;
   },50));
 });
 
 // Loading sequence
 function runLoad(){
-  const st=[{e:'l1',s:'l1s',d:0,dur:2200},{e:'l2',s:'l2s',d:2200,dur:1800},{e:'l3',s:'l3s',d:4000,dur:1600},{e:'l4',s:'l4s',d:5600,dur:2000}];
+  const st=[
+    {e:'l1',s:'l1s',d:0,dur:2200},
+    {e:'l2',s:'l2s',d:2200,dur:1800},
+    {e:'l3',s:'l3s',d:4000,dur:1600},
+    {e:'l4',s:'l4s',d:5600,dur:2000}
+  ];
   st.forEach((s,i)=>{
     setTimeout(()=>{
       document.getElementById(s.e).classList.add('on');
       document.getElementById(s.s).style.display='block';
-      if(i>0){const p=st[i-1];document.getElementById(p.e).classList.remove('on');document.getElementById(p.e).classList.add('dn');document.getElementById(p.s).outerHTML='<span class="lck">✓</span>'}
+      if(i>0){
+        const p=st[i-1];
+        document.getElementById(p.e).classList.remove('on');
+        document.getElementById(p.e).classList.add('dn');
+        document.getElementById(p.s).outerHTML='<span class="lck">✓</span>';
+      }
     },s.d);
   });
-  setTimeout(()=>{document.getElementById('l4').classList.remove('on');document.getElementById('l4').classList.add('dn');document.getElementById('l4s').outerHTML='<span class="lck">✓</span>';setTimeout(()=>go(),600)},7600);
+  setTimeout(()=>{
+    document.getElementById('l4').classList.remove('on');
+    document.getElementById('l4').classList.add('dn');
+    document.getElementById('l4s').outerHTML='<span class="lck">✓</span>';
+    setTimeout(()=>go(),600);
+  },7600);
 }
 
-// Scratch
-function reveal(){document.getElementById('sov').classList.add('rev');document.getElementById('shint').textContent='🎉 You unlocked 40% off!';document.getElementById('pa').classList.add('show');document.getElementById('sbtn').disabled=false}
+// Gift box reveal
+function revealGift(){
+  const box=document.getElementById('giftBox');
+  if(box.classList.contains('opened'))return;
+  box.classList.add('opened');
+  document.getElementById('giftTap').textContent='🎉 You unlocked 40% off!';
+  document.getElementById('giftTap').classList.add('revealed');
+  document.getElementById('giftApplied').classList.add('show');
+  document.getElementById('giftBtn').disabled=false;
+  fireConfetti();
+}
+
+// Confetti
+function fireConfetti(){
+  const wrap=document.getElementById('confettiWrap');
+  const colors=['#2BA0FF','#73D4DA','#5EB91F','#FC97B8','#F2D427','#C8A9FC','#C95710'];
+  for(let i=0;i<60;i++){
+    const el=document.createElement('div');
+    el.className='confetti';
+    el.style.left=Math.random()*100+'%';
+    el.style.background=colors[Math.floor(Math.random()*colors.length)];
+    el.style.animationDelay=Math.random()*1.5+'s';
+    el.style.animationDuration=(2+Math.random()*1.5)+'s';
+    el.style.width=(4+Math.random()*6)+'px';
+    el.style.height=(4+Math.random()*6)+'px';
+    el.style.borderRadius=Math.random()>.5?'50%':'2px';
+    wrap.appendChild(el);
+  }
+  setTimeout(()=>{wrap.innerHTML=''},4000);
+}
+
+// Pricing toggle
+function setPlan(plan){
+  document.querySelectorAll('.price-opt').forEach(o=>{
+    o.classList.toggle('active',o.dataset.plan===plan);
+  });
+  const d=document.getElementById('priceDisplay');
+  if(plan==='annual'){
+    d.innerHTML='<div class="prw">$99.99/year</div><div class="prn">$59.99<small>/year</small></div><div class="prp">That\'s just $4.99/mo — less than a single coffee</div>';
+  }else{
+    d.innerHTML='<div class="prn">$9.99<small>/month</small></div><div class="prp">Flexible monthly billing — cancel anytime</div>';
+  }
+}
 
 // Timer
-let ts=899;setInterval(()=>{if(ts<=0)return;ts--;const m=Math.floor(ts/60),s=ts%60;document.getElementById('timer').textContent=m+':'+(s<10?'0':'')+s},1000);
+let ts=899;
+setInterval(()=>{
+  if(ts<=0)return;ts--;
+  const m=Math.floor(ts/60),s=ts%60;
+  document.getElementById('timer').textContent=m+':'+(s<10?'0':'')+s;
+},1000);
 
-// Checkout redirect
+// Checkout
 function checkout(){window.location.href='https://start.themindcompany.com/'}
 
 // Exit intent
-let ex=false;document.addEventListener('mouseleave',e=>{if(e.clientY<10&&!ex&&cur>2&&cur<12){document.getElementById('eo').classList.add('show');ex=true}});
+let ex=false;
+document.addEventListener('mouseleave',e=>{
+  if(e.clientY<10&&!ex&&cur>2&&cur<14){
+    document.getElementById('eo').classList.add('show');ex=true;
+  }
+});
 function ce(){document.getElementById('eo').classList.remove('show')}
 
 up();
