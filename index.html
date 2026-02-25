@@ -8,79 +8,120 @@
 <style>
 :root{--bg:#0a0a0b;--bg-card:#141414;--bg-card-h:#1c1c1c;--text:#f5f5f5;--muted:#9a9a9a;--dim:#666;--blue:#2BA0FF;--blue-g:rgba(43,160,255,.10);--blue-d:#1F72B5;--cyan:#73D4DA;--cyan-g:rgba(115,212,218,.10);--green:#5EB91F;--green-g:rgba(94,185,31,.10);--pink:#FC97B8;--yellow:#F2D427;--orange:#C95710;--purple:#C8A9FC;--r:20px;--rs:14px;--ff:'Fraunces',serif;--fb:'Inter',sans-serif;--e:cubic-bezier(.4,0,.2,1)}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:var(--fb);background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased;min-height:100dvh}
+body{font-family:var(--fb);background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased;min-height:100dvh;font-size:15px;line-height:1.5}
 
 /* PROGRESS BAR */
 .pbar{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,10,11,.94);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);padding:16px 20px 12px;border-bottom:1px solid rgba(255,255,255,.04)}
 .ptop{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .logo-wrap{height:28px;display:flex;align-items:center}
 .logo-wrap svg{height:28px;width:auto}
-.scount{font-size:12px;color:var(--dim);font-weight:500;letter-spacing:.03em}
+.scount{font-family:var(--fb);font-size:12px;color:var(--dim);font-weight:500;letter-spacing:.03em}
 .ptrack{width:100%;height:3px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden}
 .pfill{height:100%;background:var(--blue);border-radius:3px;transition:width .7s var(--e);width:0%}
 
 /* FLOW */
 .fw{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:90px 20px 40px}
 .sc{display:none;flex-direction:column;align-items:center;width:100%;max-width:480px}
-.sc.on{display:flex;animation:si .5s var(--e) forwards}
-@keyframes si{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.sc.on{display:flex;animation:sc-in .5s var(--e) forwards}
+@keyframes sc-in{from{opacity:0;transform:translateY(20px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+/* STAGGERED CHILDREN */
+.sc.on>*{animation:ch-in .5s var(--e) both}
+.sc.on>*:nth-child(1){animation-delay:.05s}
+.sc.on>*:nth-child(2){animation-delay:.1s}
+.sc.on>*:nth-child(3){animation-delay:.18s}
+.sc.on>*:nth-child(4){animation-delay:.24s}
+.sc.on>*:nth-child(5){animation-delay:.3s}
+.sc.on>*:nth-child(6){animation-delay:.36s}
+.sc.on>*:nth-child(7){animation-delay:.42s}
+@keyframes ch-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+/* STAGGERED OPTIONS */
+.sc.on .opt{animation:opt-in .4s var(--e) both}
+.sc.on .opt:nth-child(1){animation-delay:.18s}
+.sc.on .opt:nth-child(2){animation-delay:.24s}
+.sc.on .opt:nth-child(3){animation-delay:.3s}
+.sc.on .opt:nth-child(4){animation-delay:.36s}
+.sc.on .opt:nth-child(5){animation-delay:.42s}
+.sc.on .opt:nth-child(6){animation-delay:.48s}
+@keyframes opt-in{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:translateX(0)}}
 
 /* TYPE */
-.tagline{font-size:15px;color:var(--muted);text-align:center;line-height:1.6;margin-bottom:32px;max-width:360px;font-weight:400}
-.st{font-family:var(--ff);font-size:26px;font-weight:500;text-align:center;line-height:1.3;margin-bottom:6px}
-.ss{font-size:14px;color:var(--muted);text-align:center;line-height:1.6;margin-bottom:28px;max-width:380px}
+.tagline{font-family:var(--fb);font-size:15px;color:var(--muted);text-align:center;line-height:1.65;margin-bottom:32px;max-width:360px;font-weight:400}
+.st{font-family:var(--ff);font-size:28px;font-weight:600;text-align:center;line-height:1.3;margin-bottom:6px;color:#fff;text-shadow:0 0 60px rgba(43,160,255,.1)}
+.ss{font-family:var(--fb);font-size:14px;color:var(--muted);text-align:center;line-height:1.65;margin-bottom:28px;max-width:380px}
 
 /* OPTIONS */
 .opts{display:flex;flex-direction:column;gap:10px;width:100%;margin-bottom:28px}
 .opt{display:flex;align-items:center;gap:14px;background:var(--bg-card);border:1.5px solid rgba(255,255,255,.06);border-radius:var(--rs);padding:15px 16px;cursor:pointer;transition:all .25s var(--e);user-select:none}
-.opt:hover{background:var(--bg-card-h);border-color:rgba(255,255,255,.10)}
-.opt.sel{border-color:var(--blue);background:var(--blue-g)}
+.opt:hover{background:var(--bg-card-h);border-color:rgba(255,255,255,.10);transform:translateY(-1px)}
+.opt.sel{border-color:var(--blue);background:var(--blue-g);transform:scale(.98)}
+.opt.sel:hover{transform:scale(.98)}
 .oi{font-size:22px;width:36px;text-align:center;flex-shrink:0}
-.ot{flex:1}.ot h4{font-size:14px;font-weight:500}.ot p{font-size:12px;color:var(--muted);margin-top:2px}
+.ot{flex:1}.ot h4{font-family:var(--fb);font-size:14px;font-weight:500}.ot p{font-family:var(--fb);font-size:12px;color:var(--muted);margin-top:2px}
 .oc,.ocm{width:20px;height:20px;border:2px solid rgba(255,255,255,.10);flex-shrink:0;position:relative;transition:all .25s var(--e)}
 .oc{border-radius:50%}.ocm{border-radius:5px}
 .opt.sel .oc,.opt.sel .ocm{background:var(--blue);border-color:var(--blue)}
 .opt.sel .oc::after,.opt.sel .ocm::after{content:'';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 12 12' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 6l3 3 5-5' stroke='white' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
 
 /* BUTTONS */
-.btn{width:100%;padding:16px;border:none;border-radius:65px;background:var(--blue);color:#fff;font-family:var(--fb);font-size:15px;font-weight:600;cursor:pointer;transition:all .25s var(--e);letter-spacing:.01em}
-.btn:hover{background:var(--blue-d);transform:translateY(-1px)}.btn:active{transform:translateY(0)}
-.btn:disabled{opacity:.3;cursor:not-allowed;transform:none}
-.btn-sec{background:rgba(255,255,255,.07);color:var(--text)}.btn-sec:hover{background:rgba(255,255,255,.12)}
+.btn{width:100%;padding:16px;border:none;border-radius:65px;background:var(--blue);color:#fff;font-family:var(--fb);font-size:15px;font-weight:600;cursor:pointer;transition:all .3s var(--e);letter-spacing:.01em;position:relative;overflow:hidden}
+.btn::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.1),transparent);transform:translateX(-100%);transition:transform .5s}
+.btn:hover{background:var(--blue-d);transform:translateY(-1px);box-shadow:0 8px 24px rgba(43,160,255,.2)}
+.btn:hover::after{transform:translateX(100%)}
+.btn:active{transform:translateY(0);box-shadow:none}
+.btn:disabled{opacity:.3;cursor:not-allowed;transform:none;box-shadow:none}
+.btn:disabled::after{display:none}
+.btn-sec{background:rgba(255,255,255,.07);color:var(--text)}.btn-sec:hover{background:rgba(255,255,255,.12);box-shadow:none}
 
 /* FACT CARDS */
 .fc{width:100%;background:linear-gradient(135deg,rgba(43,160,255,.06),rgba(115,212,218,.04));border:1px solid rgba(43,160,255,.10);border-radius:var(--r);padding:28px 24px;text-align:center;margin-bottom:28px}
 .fe{font-size:40px;margin-bottom:12px}
 .fs{font-family:var(--ff);font-size:36px;font-weight:600;color:var(--blue);margin-bottom:8px}
-.ft{font-size:14px;color:var(--muted);line-height:1.55}
+.ft{font-family:var(--fb);font-size:14px;color:var(--muted);line-height:1.6}
 
 /* APP INTRO CARDS */
 .app-intro{width:100%;text-align:center;margin-bottom:28px}
-.app-icon{width:80px;height:80px;border-radius:var(--r);margin:0 auto 20px;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,.3)}
+.app-icon{width:80px;height:80px;border-radius:var(--r);margin:0 auto 20px;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,.3);transition:transform .5s var(--e)}
+.sc.on .app-icon{animation:icon-pop .6s var(--e) .1s both}
+@keyframes icon-pop{from{opacity:0;transform:scale(.7) rotate(-6deg)}to{opacity:1;transform:scale(1) rotate(0)}}
 .app-icon img,.app-icon svg{width:100%;height:100%;display:block}
-.app-name{font-family:var(--ff);font-size:24px;font-weight:500;margin-bottom:8px}
-.app-desc{font-size:15px;color:var(--muted);line-height:1.6;max-width:360px;margin:0 auto 20px}
-.app-stat{display:inline-flex;align-items:center;gap:8px;background:rgba(43,160,255,.08);border:1px solid rgba(43,160,255,.12);border-radius:50px;padding:10px 20px;font-size:14px;font-weight:500;color:var(--blue)}
-.app-stat-cyan{background:rgba(115,212,218,.08);border-color:rgba(115,212,218,.12);color:var(--cyan)}
-.app-stat-green{background:rgba(94,185,31,.08);border-color:rgba(94,185,31,.12);color:var(--green)}
+.app-name{font-family:var(--ff);font-size:24px;font-weight:500;margin-bottom:8px;color:#fff}
+.app-desc{font-family:var(--fb);font-size:15px;color:var(--muted);line-height:1.65;max-width:360px;margin:0 auto 24px}
+
+/* ANIMATED RING STAT */
+.ring-stat{position:relative;width:110px;height:110px;margin:0 auto 16px}
+.ring-stat svg{width:100%;height:100%}
+.ring-bg{fill:none;stroke:rgba(255,255,255,.06);stroke-width:5}
+.ring-fill{fill:none;stroke-width:5;stroke-linecap:round;stroke-dasharray:220;stroke-dashoffset:220;transition:stroke-dashoffset 1.8s var(--e)}
+.ring-stat.anim .ring-fill{stroke-dashoffset:var(--offset)}
+.ring-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--ff);font-size:28px;font-weight:700}
+.ring-label{font-family:var(--fb);font-size:13px;color:var(--muted);text-align:center;margin-top:4px;line-height:1.4}
 
 /* TESTIMONIALS */
-.tq{width:100%;background:var(--bg-card);border:1px solid rgba(255,255,255,.06);border-radius:var(--rs);padding:20px;margin-bottom:24px;position:relative}
+.tq{width:100%;background:var(--bg-card);border:1px solid rgba(255,255,255,.06);border-radius:var(--rs);padding:20px;margin-bottom:24px;position:relative;transition:border-color .3s var(--e)}
+.tq:hover{border-color:rgba(255,255,255,.10)}
 .tq::before{content:'\201C';position:absolute;top:10px;left:16px;font-family:var(--ff);font-size:40px;color:rgba(255,255,255,.06);line-height:1}
-.tq-text{font-size:14px;line-height:1.6;color:var(--text);font-style:italic;margin-bottom:8px;padding-left:4px}
-.tq-author{font-size:12px;color:var(--dim);font-weight:500}
+.tq-text{font-family:var(--fb);font-size:14px;line-height:1.65;color:var(--text);font-style:italic;margin-bottom:8px;padding-left:4px}
+.tq-author{font-family:var(--fb);font-size:12px;color:var(--dim);font-weight:500}
 
 /* PROOF BADGES */
 .pr{display:flex;gap:12px;justify-content:center;margin-bottom:24px;flex-wrap:wrap}
-.pb{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);background:rgba(255,255,255,.04);padding:8px 14px;border-radius:50px;font-weight:500}
+.pb{display:flex;align-items:center;gap:6px;font-family:var(--fb);font-size:12px;color:var(--muted);background:rgba(255,255,255,.04);padding:8px 14px;border-radius:50px;font-weight:500;transition:background .3s var(--e)}
+.pb:hover{background:rgba(255,255,255,.07)}
 .pb span{font-size:15px}
 
-/* STATS ROW */
-.stats-row{display:flex;gap:12px;width:100%;margin-bottom:28px}
-.stat-card{flex:1;background:var(--bg-card);border:1px solid rgba(255,255,255,.06);border-radius:var(--rs);padding:16px 12px;text-align:center}
-.stat-num{font-family:var(--ff);font-size:24px;font-weight:600;margin-bottom:4px}
-.stat-num.c-blue{color:var(--blue)}.stat-num.c-cyan{color:var(--cyan)}.stat-num.c-green{color:var(--green)}
-.stat-label{font-size:11px;color:var(--muted);line-height:1.4}
+/* STATS ROW — ANIMATED RINGS */
+.stats-row{display:flex;gap:14px;width:100%;margin-bottom:28px}
+.stat-ring-card{flex:1;background:var(--bg-card);border:1px solid rgba(255,255,255,.06);border-radius:var(--rs);padding:16px 8px 14px;text-align:center;transition:border-color .3s var(--e)}
+.stat-ring-card:hover{border-color:rgba(255,255,255,.10)}
+.stat-ring-sm{position:relative;width:72px;height:72px;margin:0 auto 8px}
+.stat-ring-sm svg{width:100%;height:100%}
+.stat-ring-sm .ring-bg{stroke-width:4}
+.stat-ring-sm .ring-fill{stroke-width:4;stroke-dasharray:188;stroke-dashoffset:188;transition:stroke-dashoffset 1.8s var(--e)}
+.stat-ring-sm.anim .ring-fill{stroke-dashoffset:var(--offset)}
+.stat-ring-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--ff);font-size:20px;font-weight:700}
+.stat-ring-label{font-family:var(--fb);font-size:11px;color:var(--muted);line-height:1.35}
 
 /* BRAIN NETWORK ANIMATION */
 .brain-vis{position:relative;width:200px;height:200px;margin:0 auto 24px}
@@ -104,8 +145,8 @@ body{font-family:var(--fb);background:var(--bg);color:var(--text);overflow-x:hid
 .scan-ring{position:absolute;inset:-4px;border-radius:50%;border:2px solid transparent;border-top-color:var(--blue);animation:scan-rotate 2.5s linear infinite}
 @keyframes scan-rotate{to{transform:rotate(360deg)}}
 .authority{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:24px}
-.authority-badge{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:50px;background:rgba(43,160,255,.06);border:1px solid rgba(43,160,255,.10);font-size:13px;font-weight:600;color:var(--blue);letter-spacing:.02em}
-.authority-sub{font-size:12px;color:var(--dim);text-align:center;line-height:1.5;max-width:320px}
+.authority-badge{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:50px;background:rgba(43,160,255,.06);border:1px solid rgba(43,160,255,.10);font-family:var(--fb);font-size:13px;font-weight:600;color:var(--blue);letter-spacing:.02em}
+.authority-sub{font-family:var(--fb);font-size:12px;color:var(--dim);text-align:center;line-height:1.55;max-width:320px}
 
 /* LOADING STEPS */
 .ls{width:100%;display:flex;flex-direction:column;gap:12px}
@@ -113,7 +154,7 @@ body{font-family:var(--fb);background:var(--bg);color:var(--text);overflow-x:hid
 .li.on{opacity:1;border-color:rgba(43,160,255,.15);background:var(--blue-g)}
 .li.dn{opacity:.6}.li.dn .lic{color:var(--green)}
 .lic{font-size:16px;width:24px;text-align:center;flex-shrink:0}
-.lil{font-size:13px;flex:1;color:var(--muted)}
+.lil{font-family:var(--fb);font-size:13px;flex:1;color:var(--muted)}
 .li.on .lil{color:var(--text)}
 .lsp{width:18px;height:18px;border:2px solid rgba(43,160,255,.2);border-top-color:var(--blue);border-radius:50%;animation:sp .8s linear infinite;flex-shrink:0}
 @keyframes sp{to{transform:rotate(360deg)}}
@@ -121,8 +162,9 @@ body{font-family:var(--fb);background:var(--bg);color:var(--text);overflow-x:hid
 
 /* GIFT BOX */
 .gift-wrap{width:100%;max-width:320px;margin:0 auto 28px;text-align:center}
-.gift-label{font-size:13px;color:var(--muted);margin-bottom:16px;letter-spacing:.06em;text-transform:uppercase;font-weight:500}
-.gift-box{position:relative;width:160px;height:140px;margin:0 auto;cursor:pointer}
+.gift-label{font-family:var(--fb);font-size:13px;color:var(--muted);margin-bottom:16px;letter-spacing:.06em;text-transform:uppercase;font-weight:500}
+.gift-box{position:relative;width:160px;height:140px;margin:0 auto;cursor:pointer;transition:transform .3s var(--e)}
+.gift-box:hover:not(.opened){transform:scale(1.04)}
 .gift-base{position:absolute;bottom:0;left:20px;right:20px;height:80px;background:linear-gradient(135deg,#1e3a5f,#162d4a);border-radius:12px;border:2px solid rgba(43,160,255,.2);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .gift-ribbon-v{position:absolute;left:50%;width:16px;margin-left:-8px;top:0;bottom:0;background:rgba(43,160,255,.2)}
 .gift-ribbon-h{position:absolute;top:50%;height:16px;margin-top:-8px;left:0;right:0;background:rgba(43,160,255,.2)}
@@ -132,9 +174,9 @@ body{font-family:var(--fb);background:var(--bg);color:var(--text);overflow-x:hid
 .gift-code{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .4s var(--e) .3s}
 .gift-box.opened .gift-code{opacity:1}
 .gift-code-text{font-family:var(--ff);font-size:28px;font-weight:700;color:var(--yellow);text-shadow:0 0 20px rgba(242,212,39,.3)}
-.gift-tap{font-size:13px;color:var(--dim);margin-top:16px;transition:all .3s var(--e)}
+.gift-tap{font-family:var(--fb);font-size:13px;color:var(--dim);margin-top:16px;transition:all .3s var(--e)}
 .gift-tap.revealed{color:var(--green);font-weight:500}
-.gift-applied{display:none;align-items:center;gap:6px;justify-content:center;margin-top:10px;font-size:13px;color:var(--green);font-weight:500}
+.gift-applied{display:none;align-items:center;gap:6px;justify-content:center;margin-top:10px;font-family:var(--fb);font-size:13px;color:var(--green);font-weight:500}
 .gift-applied.show{display:flex}
 
 /* CONFETTI */
@@ -145,54 +187,69 @@ body{font-family:var(--fb);background:var(--bg);color:var(--text);overflow-x:hid
 /* PLAN CARD */
 .pc{width:100%;background:var(--bg-card);border:1px solid rgba(255,255,255,.06);border-radius:var(--r);overflow:hidden;margin-bottom:20px}
 .ph{background:linear-gradient(135deg,rgba(43,160,255,.08),rgba(115,212,218,.04));padding:20px;text-align:center;border-bottom:1px solid rgba(255,255,255,.04)}
-.ph h3{font-family:var(--ff);font-size:20px;font-weight:500;margin-bottom:4px}.ph p{font-size:13px;color:var(--muted)}
+.ph h3{font-family:var(--ff);font-size:20px;font-weight:500;margin-bottom:4px;color:#fff}.ph p{font-family:var(--fb);font-size:13px;color:var(--muted)}
 .pis{padding:16px 20px;display:flex;flex-direction:column;gap:14px}
-.pi{display:flex;align-items:center;gap:12px;font-size:13px;line-height:1.5}
+.pi{display:flex;align-items:center;gap:12px;font-family:var(--fb);font-size:13px;line-height:1.5}
 .pi-icon{width:40px;height:40px;border-radius:10px;overflow:hidden;flex-shrink:0}
 .pi-icon img,.pi-icon svg{width:100%;height:100%;display:block;object-fit:cover}
 
 /* PRICING TOGGLE */
 .price-toggle{display:flex;background:rgba(255,255,255,.06);border-radius:65px;padding:3px;margin-bottom:20px;width:100%}
-.price-opt{flex:1;padding:12px 16px;border-radius:65px;text-align:center;cursor:pointer;font-size:14px;font-weight:500;color:var(--muted);transition:all .3s var(--e);position:relative}
+.price-opt{flex:1;padding:12px 16px;border-radius:65px;text-align:center;cursor:pointer;font-family:var(--fb);font-size:14px;font-weight:500;color:var(--muted);transition:all .3s var(--e);position:relative}
 .price-opt.active{background:var(--blue);color:#fff}
-.price-best{position:absolute;top:-10px;right:10px;font-size:9px;font-weight:700;background:var(--yellow);color:#000;padding:2px 8px;border-radius:50px;letter-spacing:.05em;text-transform:uppercase}
+.price-best{position:absolute;top:-10px;right:10px;font-family:var(--fb);font-size:9px;font-weight:700;background:var(--yellow);color:#000;padding:2px 8px;border-radius:50px;letter-spacing:.05em;text-transform:uppercase}
 
 /* PRICING */
 .prs{text-align:center;margin-bottom:8px;width:100%}
-.prw{font-size:14px;color:var(--dim);text-decoration:line-through;margin-bottom:2px}
-.prn{font-family:var(--ff);font-size:36px;font-weight:600}
+.prw{font-family:var(--fb);font-size:14px;color:var(--dim);text-decoration:line-through;margin-bottom:2px}
+.prn{font-family:var(--ff);font-size:36px;font-weight:600;color:#fff}
 .prn small{font-size:16px;font-weight:400;color:var(--muted)}
-.prp{font-size:13px;color:var(--muted);margin-top:2px}
+.prp{font-family:var(--fb);font-size:13px;color:var(--muted);margin-top:2px}
 
 /* FREE TRIAL BANNER */
 .free-trial{width:100%;text-align:center;background:linear-gradient(135deg,rgba(94,185,31,.08),rgba(43,160,255,.06));border:1px solid rgba(94,185,31,.15);border-radius:var(--rs);padding:14px 20px;margin-bottom:16px}
-.free-trial-text{font-size:16px;font-weight:600;color:var(--green)}
-.free-trial-sub{font-size:12px;color:var(--muted);margin-top:2px}
+.free-trial-text{font-family:var(--fb);font-size:16px;font-weight:600;color:var(--green)}
+.free-trial-sub{font-family:var(--fb);font-size:12px;color:var(--muted);margin-top:2px}
 
 /* TIMER */
-.tb{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:16px;font-size:13px;color:var(--orange);font-weight:500}
+.tb{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:16px;font-family:var(--fb);font-size:13px;color:var(--orange);font-weight:500}
 
 /* TRUST */
 .tr{display:flex;gap:20px;justify-content:center;margin-top:16px;flex-wrap:wrap}
-.ti{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--dim)}
+.ti{display:flex;align-items:center;gap:5px;font-family:var(--fb);font-size:11px;color:var(--dim)}
 .ti svg{width:14px;height:14px;opacity:.5}
 
 /* EXIT MODAL */
 .eo{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:20px}
 .eo.show{display:flex}
-.em{background:var(--bg-card);border:1px solid rgba(255,255,255,.08);border-radius:var(--r);padding:32px 28px;max-width:380px;width:100%;text-align:center;animation:si .3s var(--e)}
+.em{background:var(--bg-card);border:1px solid rgba(255,255,255,.08);border-radius:var(--r);padding:32px 28px;max-width:380px;width:100%;text-align:center;animation:sc-in .3s var(--e)}
 .em .st{font-size:22px;margin-bottom:8px}.em .ss{margin-bottom:20px}
 .ebs{display:flex;flex-direction:column;gap:10px}
 
+/* MOBILE */
 @media(max-width:480px){
-  .st{font-size:22px}
+  body{font-size:16px}
+  .st{font-size:24px}
+  .ss{font-size:15px}
   .fs{font-size:30px}
-  .tagline{font-size:14px}
+  .tagline{font-size:15px}
+  .ot h4{font-size:15px}
+  .ot p{font-size:13px}
+  .ft{font-size:15px}
+  .app-desc{font-size:15px}
+  .tq-text{font-size:15px}
+  .lil{font-size:14px}
   .stats-row{gap:8px}
-  .stat-num{font-size:20px}
+  .stat-ring-card{padding:12px 6px 10px}
+  .stat-ring-sm{width:60px;height:60px}
+  .stat-ring-num{font-size:17px}
+  .stat-ring-label{font-size:10px}
   .brain-vis{width:160px;height:160px}
   .brain-center{inset:45px}
   .app-icon{width:64px;height:64px}
+  .ring-stat{width:96px;height:96px}
+  .ring-num{font-size:24px}
+  .ring-label{font-size:12px}
 }
 </style>
 </head>
@@ -213,9 +270,23 @@ body{font-family:var(--fb);background:var(--bg);color:var(--text);overflow-x:hid
 
 <div class="fw">
 
-  <!-- S1: Primary Goal -->
+  <!-- S1: Age (FIRST question) -->
   <div class="sc on" id="s1">
     <div class="tagline">Think clearly, feel calmer and become more knowledgeable.<br>One membership. Three powerful apps.</div>
+    <div class="st">What's your age range?</div>
+    <div class="ss">We adjust difficulty and content recommendations based on cognitive stage.</div>
+    <div class="opts" data-single="1">
+      <div class="opt" data-v="18-24"><span class="oi"></span><div class="ot"><h4>18 – 24</h4></div><div class="oc"></div></div>
+      <div class="opt" data-v="25-34"><span class="oi"></span><div class="ot"><h4>25 – 34</h4></div><div class="oc"></div></div>
+      <div class="opt" data-v="35-44"><span class="oi"></span><div class="ot"><h4>35 – 44</h4></div><div class="oc"></div></div>
+      <div class="opt" data-v="45-54"><span class="oi"></span><div class="ot"><h4>45 – 54</h4></div><div class="oc"></div></div>
+      <div class="opt" data-v="55+"><span class="oi"></span><div class="ot"><h4>55+</h4></div><div class="oc"></div></div>
+    </div>
+    <button class="btn" disabled onclick="go()">Continue</button>
+  </div>
+
+  <!-- S2: Primary Goal -->
+  <div class="sc" id="s2">
     <div class="st">What's your #1 goal?</div>
     <div class="ss">We'll personalize your Mind Unlimited experience based on what matters most to you.</div>
     <div class="opts" data-single="1">
@@ -228,8 +299,8 @@ body{font-family:var(--fb);background:var(--bg);color:var(--text);overflow-x:hid
     <button class="btn" disabled onclick="go()">Continue</button>
   </div>
 
-  <!-- S2: Fact Interstitial + Testimonial -->
-  <div class="sc" id="s2">
+  <!-- S3: Fact Interstitial + Testimonial -->
+  <div class="sc" id="s3">
     <div class="fc">
       <div class="fe">🧠</div>
       <div class="fs" id="f1s">87%</div>
@@ -244,16 +315,17 @@ body{font-family:var(--fb);background:var(--bg);color:var(--text);overflow-x:hid
     <button class="btn" onclick="go()">That's me — let's go</button>
   </div>
 
-  <!-- S3: Elevate App Intro -->
-  <div class="sc" id="s3">
+  <!-- S4: Elevate App Intro with Animated Ring -->
+  <div class="sc" id="s4">
     <div class="app-intro">
       <div class="app-icon"><img src="assets/elevate-icon.png" alt="Elevate"></div>
       <div class="app-name">Elevate</div>
       <div class="app-desc">Sharpen memory, vocab, math, and more in minutes a day.</div>
-      <div class="app-stat">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.8 3.8 14l.8-4.7L1.2 6l4.7-.7L8 1z" fill="currentColor"/></svg>
-        93% report feeling mentally stronger
+      <div class="ring-stat" data-pct="96" data-color="var(--blue)">
+        <svg viewBox="0 0 80 80"><circle class="ring-bg" cx="40" cy="40" r="35"/><circle class="ring-fill" cx="40" cy="40" r="35" stroke="var(--blue)" transform="rotate(-90 40 40)"/></svg>
+        <div class="ring-num" style="color:var(--blue)" data-count="96">0%</div>
       </div>
+      <div class="ring-label">improved their vocabulary</div>
     </div>
     <div class="tq">
       <div class="tq-text">After just two weeks of daily exercises, I noticed a real difference in my focus during meetings.</div>
@@ -262,8 +334,8 @@ body{font-family:var(--fb);background:var(--bg);color:var(--text);overflow-x:hid
     <button class="btn" onclick="go()">Continue</button>
   </div>
 
-  <!-- S4: Multi-select improvements -->
-  <div class="sc" id="s4">
+  <!-- S5: Multi-select improvements -->
+  <div class="sc" id="s5">
     <div class="st">What would you like to improve?</div>
     <div class="ss">Select all that apply — this helps us tailor your training across all 3 apps.</div>
     <div class="opts" data-multi="1">
@@ -277,18 +349,19 @@ body{font-family:var(--fb);background:var(--bg);color:var(--text);overflow-x:hid
     <button class="btn" disabled onclick="go()">Continue</button>
   </div>
 
-  <!-- S5: Balance App Intro -->
-  <div class="sc" id="s5">
+  <!-- S6: Balance App Intro with Animated Ring -->
+  <div class="sc" id="s6">
     <div class="app-intro">
       <div class="app-icon">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none"><rect width="96" height="96" rx="20" fill="white"/><path d="M65.71 48c-.15.2-8.49 8.28-18.82 2.67C36.86 45.22 30.52 48 30.41 47.99V80h21.22c4.98 0 9.75-2.03 13.27-5.64a19.59 19.59 0 005.5-13.62c.01-4.69-1.65-9.22-4.68-12.73Z" fill="#73D4DA"/><path d="M70.4 35.28a19.59 19.59 0 00-5.5-13.63A18.84 18.84 0 0051.63 16H30.41v26.73V47.98c.17-.22 8.98-9.49 19.31-3.87 9.84 5.34 15.67 3.86 15.97 3.88a19.22 19.22 0 004.68-12.73l.03.02Z" fill="#2BA0FF"/><path d="M30.4 47.99s5.95.32 16.05 5.8c10.42 5.67 19.27-5.8 19.27-5.8s-5.96-.31-16.05-5.79C39.25 36.53 30.4 47.99 30.4 47.99Z" fill="#006A7A"/></svg>
       </div>
       <div class="app-name">Balance</div>
       <div class="app-desc">Improve sleep, stress, and focus with personalized meditation.</div>
-      <div class="app-stat app-stat-cyan">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.8 3.8 14l.8-4.7L1.2 6l4.7-.7L8 1z" fill="currentColor"/></svg>
-        95% report feeling less stressed
+      <div class="ring-stat" data-pct="94" data-color="var(--cyan)">
+        <svg viewBox="0 0 80 80"><circle class="ring-bg" cx="40" cy="40" r="35"/><circle class="ring-fill" cx="40" cy="40" r="35" stroke="var(--cyan)" transform="rotate(-90 40 40)"/></svg>
+        <div class="ring-num" style="color:var(--cyan)" data-count="94">0%</div>
       </div>
+      <div class="ring-label">felt more relaxed after one week</div>
     </div>
     <div class="tq">
       <div class="tq-text">I used to lie awake for hours. Balance helped me build a routine that actually works.</div>
@@ -297,8 +370,8 @@ body{font-family:var(--fb);background:var(--bg);color:var(--text);overflow-x:hid
     <button class="btn" onclick="go()">Continue</button>
   </div>
 
-  <!-- S6: Training frequency -->
-  <div class="sc" id="s6">
+  <!-- S7: Training frequency -->
+  <div class="sc" id="s7">
     <div class="st">How often do you currently train your mind?</div>
     <div class="ss">No wrong answers — this helps calibrate your starting level.</div>
     <div class="opts" data-single="1">
@@ -309,18 +382,19 @@ body{font-family:var(--fb);background:var(--bg);color:var(--text);overflow-x:hid
     <button class="btn" disabled onclick="go()">Continue</button>
   </div>
 
-  <!-- S7: Spark App Intro -->
-  <div class="sc" id="s7">
+  <!-- S8: Spark App Intro with Animated Ring -->
+  <div class="sc" id="s8">
     <div class="app-intro">
       <div class="app-icon">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 97" fill="none"><rect y=".5" width="96" height="96" rx="20" fill="white"/><path d="M74.89 23.89a2.6 2.6 0 013.15 2.17l2.59 14.57a2.6 2.6 0 01-2.2 2.96l-23.27 4.19a2.6 2.6 0 01-2.95-2.17l-2.59-14.57a2.6 2.6 0 012.2-2.96l23.07-4.19Z" fill="#73D4DA"/><path d="M82.98 59.82a2.6 2.6 0 01-.3 3.83l-11.25 8.54a2.6 2.6 0 01-3.67-.35L52.39 54.67a2.6 2.6 0 01.3-3.83l11.24-8.54a2.6 2.6 0 013.67.35l15.38 17.17Z" fill="#2BA0FF"/><path d="M56.09 84.84a2.6 2.6 0 01-3.45-.65L38.81 81.47a2.6 2.6 0 01-1.6-3.49l8.03-22.37a2.6 2.6 0 013.45.65l13.84 5.03a2.6 2.6 0 011.6 3.49l-8.04 22.06Z" fill="#C8A9FC"/><path d="M21.11 73.91a2.6 2.6 0 01-3.15-2.17l-2.59-14.57a2.6 2.6 0 012.2-2.97l23.27-4.19a2.6 2.6 0 012.95 2.17l2.59 14.57a2.6 2.6 0 01-2.2 2.97l-23.07 4.19Z" fill="#5EB91F"/><path d="M13.02 37.98a2.6 2.6 0 01.3-3.83l11.24-8.54a2.6 2.6 0 013.67.35l15.24 17.17a2.6 2.6 0 01-.3 3.83L31.93 55.5a2.6 2.6 0 01-3.67-.35L13.02 37.98Z" fill="#F2D427"/><path d="M39.91 12.96a2.6 2.6 0 013.45.65l13.84 5.03a2.6 2.6 0 011.6 3.49l-8.03 22.37a2.6 2.6 0 01-3.45-.65l-13.84-5.03a2.6 2.6 0 01-1.6-3.49l8.03-22.37Z" fill="#FC97B8"/></svg>
       </div>
       <div class="app-name">Spark</div>
       <div class="app-desc">Learn something new, one puzzle at a time.</div>
-      <div class="app-stat app-stat-green">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 11.8 3.8 14l.8-4.7L1.2 6l4.7-.7L8 1z" fill="currentColor"/></svg>
-        93% report learning something new
+      <div class="ring-stat" data-pct="91" data-color="var(--green)">
+        <svg viewBox="0 0 80 80"><circle class="ring-bg" cx="40" cy="40" r="35"/><circle class="ring-fill" cx="40" cy="40" r="35" stroke="var(--green)" transform="rotate(-90 40 40)"/></svg>
+        <div class="ring-num" style="color:var(--green)" data-count="91">0%</div>
       </div>
+      <div class="ring-label">discovered new interests</div>
     </div>
     <div class="tq">
       <div class="tq-text">I've learned more in 3 months with Spark than I did in a year of podcasts.</div>
@@ -329,17 +403,35 @@ body{font-family:var(--fb);background:var(--bg);color:var(--text);overflow-x:hid
     <button class="btn" onclick="go()">Continue</button>
   </div>
 
-  <!-- S8: Social Proof + Stats -->
-  <div class="sc" id="s8">
+  <!-- S9: Social Proof + Animated Stats -->
+  <div class="sc" id="s9">
     <div class="fc">
       <div class="fe">🌎</div>
-      <div class="fs">50M+</div>
+      <div class="fs" data-count-big="80">0M+</div>
       <div class="ft">people have trained with Elevate and Balance — from over 150 countries.</div>
     </div>
     <div class="stats-row">
-      <div class="stat-card"><div class="stat-num c-cyan">95%</div><div class="stat-label">feel less stressed</div></div>
-      <div class="stat-card"><div class="stat-num c-blue">93%</div><div class="stat-label">feel mentally stronger</div></div>
-      <div class="stat-card"><div class="stat-num c-green">93%</div><div class="stat-label">learned something new</div></div>
+      <div class="stat-ring-card">
+        <div class="stat-ring-sm" data-pct="92" data-circ="188" data-color="var(--blue)">
+          <svg viewBox="0 0 68 68"><circle class="ring-bg" cx="34" cy="34" r="30"/><circle class="ring-fill" cx="34" cy="34" r="30" stroke="var(--blue)" transform="rotate(-90 34 34)"/></svg>
+          <div class="stat-ring-num" style="color:var(--blue)" data-count="92">0%</div>
+        </div>
+        <div class="stat-ring-label">sharper focus</div>
+      </div>
+      <div class="stat-ring-card">
+        <div class="stat-ring-sm" data-pct="89" data-circ="188" data-color="var(--cyan)">
+          <svg viewBox="0 0 68 68"><circle class="ring-bg" cx="34" cy="34" r="30"/><circle class="ring-fill" cx="34" cy="34" r="30" stroke="var(--cyan)" transform="rotate(-90 34 34)"/></svg>
+          <div class="stat-ring-num" style="color:var(--cyan)" data-count="89">0%</div>
+        </div>
+        <div class="stat-ring-label">sleep better</div>
+      </div>
+      <div class="stat-ring-card">
+        <div class="stat-ring-sm" data-pct="93" data-circ="188" data-color="var(--green)">
+          <svg viewBox="0 0 68 68"><circle class="ring-bg" cx="34" cy="34" r="30"/><circle class="ring-fill" cx="34" cy="34" r="30" stroke="var(--green)" transform="rotate(-90 34 34)"/></svg>
+          <div class="stat-ring-num" style="color:var(--green)" data-count="93">0%</div>
+        </div>
+        <div class="stat-ring-label">mentally stronger</div>
+      </div>
     </div>
     <div class="pr">
       <div class="pb"><span>🏆</span> Apple App of the Year</div>
@@ -348,20 +440,6 @@ body{font-family:var(--fb);background:var(--bg);color:var(--text);overflow-x:hid
     <div class="st">You're in great company.</div>
     <div class="ss">Join millions who are already strengthening their minds every day.</div>
     <button class="btn" onclick="go()">Continue</button>
-  </div>
-
-  <!-- S9: Age -->
-  <div class="sc" id="s9">
-    <div class="st">What's your age range?</div>
-    <div class="ss">We adjust difficulty and content recommendations based on cognitive stage.</div>
-    <div class="opts" data-single="1">
-      <div class="opt" data-v="18-24"><span class="oi"></span><div class="ot"><h4>18 – 24</h4></div><div class="oc"></div></div>
-      <div class="opt" data-v="25-34"><span class="oi"></span><div class="ot"><h4>25 – 34</h4></div><div class="oc"></div></div>
-      <div class="opt" data-v="35-44"><span class="oi"></span><div class="ot"><h4>35 – 44</h4></div><div class="oc"></div></div>
-      <div class="opt" data-v="45-54"><span class="oi"></span><div class="ot"><h4>45 – 54</h4></div><div class="oc"></div></div>
-      <div class="opt" data-v="55+"><span class="oi"></span><div class="ot"><h4>55+</h4></div><div class="oc"></div></div>
-    </div>
-    <button class="btn" disabled onclick="go()">Continue</button>
   </div>
 
   <!-- S10: Time preference -->
@@ -376,13 +454,13 @@ body{font-family:var(--fb);background:var(--bg);color:var(--text);overflow-x:hid
     <button class="btn" disabled onclick="go()">Continue</button>
   </div>
 
-  <!-- S11: Outcomes + Build Plan -->
+  <!-- S11: Outcomes + Build Plan (Animated Ring) -->
   <div class="sc" id="s11">
-    <div class="fc">
-      <div class="fe">📊</div>
-      <div class="fs">93%</div>
-      <div class="ft">of Mind Unlimited members report feeling mentally stronger within just 2 weeks of daily use.</div>
+    <div class="ring-stat" data-pct="97" data-color="var(--blue)" style="width:130px;height:130px;margin-bottom:20px">
+      <svg viewBox="0 0 80 80"><circle class="ring-bg" cx="40" cy="40" r="35"/><circle class="ring-fill" cx="40" cy="40" r="35" stroke="var(--blue)" transform="rotate(-90 40 40)"/></svg>
+      <div class="ring-num" style="color:var(--blue);font-size:32px" data-count="97">0%</div>
     </div>
+    <div class="ring-label" style="margin-bottom:24px;font-size:14px">of members would recommend Mind Unlimited to a friend</div>
     <div class="tq">
       <div class="tq-text">I used to feel overwhelmed daily. Now I have tools to reset in minutes. Mind Unlimited changed everything.</div>
       <div class="tq-author">— James R., Consultant</div>
@@ -485,7 +563,6 @@ body{font-family:var(--fb);background:var(--bg);color:var(--text);overflow-x:hid
       </div>
     </div>
 
-    <!-- Pricing Toggle -->
     <div class="price-toggle" id="priceToggle">
       <div class="price-opt" data-plan="monthly" onclick="setPlan('monthly')">Monthly</div>
       <div class="price-opt active" data-plan="annual" onclick="setPlan('annual')">
@@ -500,14 +577,13 @@ body{font-family:var(--fb);background:var(--bg);color:var(--text);overflow-x:hid
       <div class="prp">That's just $4.99/mo — less than a single coffee</div>
     </div>
 
-    <!-- Free Trial Banner -->
     <div class="free-trial">
       <div class="free-trial-text">Your first 7 days are completely free</div>
       <div class="free-trial-sub">Cancel anytime before your trial ends — no charge.</div>
     </div>
 
     <button class="btn" onclick="checkout()" style="margin-bottom:12px">Start My Free Trial — $0.00 today</button>
-    <div style="text-align:center;font-size:12px;color:var(--dim);margin-bottom:8px">7 days free, then your selected plan begins.</div>
+    <div style="text-align:center;font-family:var(--fb);font-size:12px;color:var(--dim);margin-bottom:8px">7 days free, then your selected plan begins.</div>
     <div class="tr">
       <div class="ti">
         <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="3" y="7" width="10" height="8" rx="2" stroke="currentColor" stroke-width="1.2" fill="none"/><path d="M5 7V5a3 3 0 016 0v2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" fill="none"/></svg>
@@ -556,7 +632,53 @@ function go(){
   const n=document.getElementById('s'+cur);
   n.style.display='flex';void n.offsetWidth;n.classList.add('on');
   window.scrollTo({top:0,behavior:'smooth'});
+  // Trigger animated stats/rings on the new screen
+  setTimeout(()=>animateScreen(n),350);
   if(cur===12)runLoad();
+}
+
+// Animate rings & counters when a screen becomes active
+function animateScreen(screen){
+  // Large rings
+  screen.querySelectorAll('.ring-stat').forEach(rs=>{
+    const pct=parseInt(rs.dataset.pct);
+    const circ=220; // 2*PI*35
+    rs.style.setProperty('--offset', circ*(1-pct/100));
+    rs.classList.add('anim');
+  });
+  // Small stat rings
+  screen.querySelectorAll('.stat-ring-sm').forEach(rs=>{
+    const pct=parseInt(rs.dataset.pct);
+    const circ=parseInt(rs.dataset.circ)||188; // 2*PI*30
+    rs.style.setProperty('--offset', circ*(1-pct/100));
+    rs.classList.add('anim');
+  });
+  // Animated counters
+  screen.querySelectorAll('[data-count]').forEach(el=>{
+    const target=parseInt(el.dataset.count);
+    const dur=1600;
+    const start=performance.now();
+    function tick(now){
+      const p=Math.min((now-start)/dur,1);
+      const eased=1-Math.pow(1-p,3);
+      el.textContent=Math.round(target*eased)+'%';
+      if(p<1)requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+  // Big number counter (80M+)
+  screen.querySelectorAll('[data-count-big]').forEach(el=>{
+    const target=parseInt(el.dataset.countBig);
+    const dur=1800;
+    const start=performance.now();
+    function tick(now){
+      const p=Math.min((now-start)/dur,1);
+      const eased=1-Math.pow(1-p,3);
+      el.textContent=Math.round(target*eased)+'M+';
+      if(p<1)requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
 }
 
 // Option selection
@@ -573,10 +695,10 @@ document.querySelectorAll('.opts').forEach(g=>{
   });
 });
 
-// Dynamic facts & testimonials based on goal
-document.querySelectorAll('#s1 .opt').forEach(o=>{
+// Dynamic facts & testimonials based on goal (s2 is now the goal screen)
+document.querySelectorAll('#s2 .opt').forEach(o=>{
   o.addEventListener('click',()=>setTimeout(()=>{
-    const v=document.querySelector('#s1 .opt.sel')?.dataset.v;
+    const v=document.querySelector('#s2 .opt.sel')?.dataset.v;
     const f={
       focus:{s:'87%',t:'of adults wish they could improve their focus — yet only 12% actively train their brain.'},
       stress:{s:'77%',t:'of people experience stress that affects their physical health. Meditation can reduce cortisol by 23%.'},
@@ -587,7 +709,6 @@ document.querySelectorAll('#s1 .opt').forEach(o=>{
     document.getElementById('f1s').textContent=f.s;
     document.getElementById('f1t').textContent=f.t;
 
-    // Goal-matched testimonials
     const tq={
       focus:{t:'I feel sharper at work and can actually remember names now.',a:'— Sarah T.'},
       stress:{t:'I used to feel overwhelmed daily. Now I have tools to reset in minutes.',a:'— James R.'},
