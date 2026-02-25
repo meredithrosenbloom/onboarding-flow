@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mind Unlimited — Your Personalized Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0a;--bg-card:#141414;--bg-card-h:#1a1a1a;--text:#f5f5f5;--muted:#8a8a8a;--dim:#555;--blue:#3bb5ff;--blue-g:rgba(59,181,255,.12);--blue-d:#2a9ee0;--green:#4ecb71;--green-g:rgba(78,203,113,.1);--orange:#ff9f43;--purple:#a78bfa;--r:16px;--rs:12px;--ff:'Fraunces',serif;--fb:'DM Sans',sans-serif;--e:cubic-bezier(.4,0,.2,1)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--fb);background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased;min-height:100dvh}
+
+/* PROGRESS */
+.pbar{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,10,10,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:14px 20px 10px;border-bottom:1px solid rgba(255,255,255,.04)}
+.ptop{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.logo{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.02em}
+.ldots{display:grid;grid-template-columns:repeat(3,6px);gap:2px}
+.ldots span{width:6px;height:6px;border-radius:50%}
+.ldots span:nth-child(1){background:#5ce1e6}.ldots span:nth-child(2){background:#ffde59}.ldots span:nth-child(3){background:#ff66c4}
+.ldots span:nth-child(4){background:#5ce1e6}.ldots span:nth-child(5){background:#ff914d}.ldots span:nth-child(6){background:#cb6ce6}
+.ldots span:nth-child(7){background:#7ed957}.ldots span:nth-child(8){background:#ff5757}.ldots span:nth-child(9){background:#5271ff}
+.scount{font-size:12px;color:var(--dim);font-weight:500}
+.ptrack{width:100%;height:3px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden}
+.pfill{height:100%;background:linear-gradient(90deg,var(--blue),var(--green));border-radius:3px;transition:width .7s var(--e);width:0%}
+
+/* FLOW */
+.fw{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:90px 20px 40px}
+.sc{display:none;flex-direction:column;align-items:center;width:100%;max-width:480px}
+.sc.on{display:flex;animation:si .45s var(--e) forwards}
+@keyframes si{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* TYPE */
+.st{font-family:var(--ff);font-size:26px;font-weight:500;text-align:center;line-height:1.3;margin-bottom:6px}
+.ss{font-size:14px;color:var(--muted);text-align:center;line-height:1.55;margin-bottom:28px;max-width:380px}
+
+/* OPTIONS */
+.opts{display:flex;flex-direction:column;gap:10px;width:100%;margin-bottom:28px}
+.opt{display:flex;align-items:center;gap:14px;background:var(--bg-card);border:1.5px solid rgba(255,255,255,.06);border-radius:var(--rs);padding:15px 16px;cursor:pointer;transition:all .25s var(--e);user-select:none}
+.opt:hover{background:var(--bg-card-h);border-color:rgba(255,255,255,.1)}
+.opt.sel{border-color:var(--blue);background:var(--blue-g)}
+.oi{font-size:22px;width:36px;text-align:center;flex-shrink:0}
+.ot{flex:1}.ot h4{font-size:14px;font-weight:500}.ot p{font-size:12px;color:var(--muted);margin-top:1px}
+.oc,.ocm{width:20px;height:20px;border:2px solid rgba(255,255,255,.12);flex-shrink:0;position:relative;transition:all .25s var(--e)}
+.oc{border-radius:50%}.ocm{border-radius:5px}
+.opt.sel .oc,.opt.sel .ocm{background:var(--blue);border-color:var(--blue)}
+.opt.sel .oc::after,.opt.sel .ocm::after{content:'✓';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff}
+
+/* BUTTONS */
+.btn{width:100%;padding:15px;border:none;border-radius:50px;background:var(--blue);color:#fff;font-family:var(--fb);font-size:15px;font-weight:600;cursor:pointer;transition:all .25s var(--e);letter-spacing:.01em}
+.btn:hover{background:var(--blue-d);transform:translateY(-1px)}.btn:active{transform:translateY(0)}
+.btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.btn-dk{background:rgba(255,255,255,.08);color:var(--text)}.btn-dk:hover{background:rgba(255,255,255,.12)}
+
+/* FACT CARDS */
+.fc{width:100%;background:linear-gradient(135deg,rgba(59,181,255,.08),rgba(78,203,113,.06));border:1px solid rgba(59,181,255,.12);border-radius:var(--r);padding:28px 24px;text-align:center;margin-bottom:28px}
+.fe{font-size:40px;margin-bottom:12px}
+.fs{font-family:var(--ff);font-size:36px;font-weight:600;background:linear-gradient(90deg,var(--blue),var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px}
+.ft{font-size:14px;color:var(--muted);line-height:1.5}
+
+/* PROOF */
+.pr{display:flex;gap:14px;justify-content:center;margin-bottom:28px;flex-wrap:wrap}
+.pb{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);background:rgba(255,255,255,.04);padding:8px 14px;border-radius:50px}
+.pb span{font-size:16px}
+
+/* LOADING */
+.lw{display:flex;flex-direction:column;align-items:center;gap:24px;width:100%}
+.orb{width:140px;height:140px;border-radius:50%;background:radial-gradient(circle at 40% 40%,var(--blue-g),rgba(78,203,113,.08),transparent 70%);border:2px solid rgba(59,181,255,.15);display:flex;align-items:center;justify-content:center;font-size:56px;animation:op 2s ease-in-out infinite;position:relative}
+.orb::after{content:'';position:absolute;inset:-8px;border-radius:50%;border:1px solid rgba(59,181,255,.08);animation:op 2s ease-in-out infinite .3s}
+@keyframes op{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.06);opacity:.8}}
+.ls{width:100%;display:flex;flex-direction:column;gap:14px}
+.li{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--bg-card);border-radius:var(--rs);border:1px solid rgba(255,255,255,.04);opacity:.3;transition:all .5s var(--e)}
+.li.on{opacity:1;border-color:rgba(59,181,255,.15);background:var(--blue-g)}
+.li.dn{opacity:.6}.li.dn .lic{color:var(--green)}
+.lic{font-size:18px;width:24px;text-align:center}.lil{font-size:13px;flex:1}
+.lsp{width:18px;height:18px;border:2px solid rgba(59,181,255,.2);border-top-color:var(--blue);border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.lck{color:var(--green);font-weight:700;font-size:14px}
+
+/* SCRATCH */
+.sz{width:100%;background:linear-gradient(135deg,#1a1a2e,#16213e);border:1px solid rgba(59,181,255,.12);border-radius:var(--r);padding:28px;text-align:center;margin-bottom:24px;overflow:hidden}
+.slb{font-size:13px;color:var(--muted);margin-bottom:12px;letter-spacing:.08em;text-transform:uppercase}
+.scw{position:relative;width:240px;height:80px;margin:0 auto;border-radius:10px;overflow:hidden;cursor:pointer}
+.srv{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(59,181,255,.15),rgba(78,203,113,.1));border:1px dashed rgba(59,181,255,.3);border-radius:10px}
+.sco{font-family:var(--ff);font-size:32px;font-weight:700;background:linear-gradient(90deg,var(--orange),#ffcf33);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sov{position:absolute;inset:0;background:linear-gradient(135deg,#2a2a4a,#1e1e3a);border-radius:10px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:500;color:rgba(255,255,255,.7);cursor:pointer;transition:opacity .4s var(--e);z-index:2}
+.sov.rev{opacity:0;pointer-events:none}
+.sov::before{content:'✨';font-size:18px}
+.sh{font-size:12px;color:var(--dim);margin-top:12px}
+.pa{display:none;align-items:center;gap:6px;justify-content:center;margin-top:10px;font-size:13px;color:var(--green);font-weight:500}
+.pa.show{display:flex}
+
+/* PLAN CARD */
+.pc{width:100%;background:var(--bg-card);border:1px solid rgba(255,255,255,.06);border-radius:var(--r);overflow:hidden;margin-bottom:16px}
+.ph{background:linear-gradient(135deg,rgba(59,181,255,.1),rgba(78,203,113,.06));padding:20px;text-align:center;border-bottom:1px solid rgba(255,255,255,.04)}
+.ph h3{font-family:var(--ff);font-size:20px;font-weight:500;margin-bottom:4px}.ph p{font-size:13px;color:var(--muted)}
+.pis{padding:16px 20px;display:flex;flex-direction:column;gap:12px}
+.pi{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.4}
+.pic{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.pic-e{background:rgba(59,181,255,.12)}.pic-b{background:rgba(78,203,113,.12)}.pic-s{background:rgba(255,159,67,.12)}
+
+/* TIMER */
+.tb{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:16px;font-size:13px;color:var(--orange);font-weight:500}
+
+/* PRICE */
+.prs{text-align:center;margin-bottom:20px;width:100%}
+.prw{font-size:14px;color:var(--dim);text-decoration:line-through;margin-bottom:2px}
+.prn{font-family:var(--ff);font-size:34px;font-weight:600}
+.prn small{font-size:16px;font-weight:400;color:var(--muted)}
+.prp{font-size:13px;color:var(--muted);margin-top:2px}
+
+/* TRUST */
+.tr{display:flex;gap:20px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.ti{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--dim)}
+.ti span{font-size:14px}
+
+/* EXIT */
+.eo{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:20px}
+.eo.show{display:flex}
+.em{background:var(--bg-card);border:1px solid rgba(255,255,255,.08);border-radius:var(--r);padding:32px 28px;max-width:380px;width:100%;text-align:center;animation:si .3s var(--e)}
+.em .st{font-size:22px;margin-bottom:8px}.em .ss{margin-bottom:20px}
+.ebs{display:flex;flex-direction:column;gap:10px}
+
+@media(max-width:480px){.st{font-size:23px}.fs{font-size:30px}.orb{width:120px;height:120px;font-size:48px}}
+</style>
+</head>
+<body>
+
+<!-- PROGRESS BAR -->
+<div class="pbar">
+  <div class="ptop">
+    <div class="logo">
+      <div class="ldots"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      Mind Unlimited
+    </div>
+    <span class="scount" id="stepCount">1 of 12</span>
+  </div>
+  <div class="ptrack"><div class="pfill" id="pFill"></div></div>
+</div>
+
+<div class="fw">
+
+  <!-- S1: Primary Goal -->
+  <div class="sc on" id="s1">
+    <div class="st">What's your #1 goal?</div>
+    <div class="ss">We'll personalize your Mind Unlimited experience based on what matters most to you.</div>
+    <div class="opts" data-single="1">
+      <div class="opt" data-v="focus"><span class="oi">🎯</span><div class="ot"><h4>Sharpen my focus</h4><p>Improve concentration and attention</p></div><div class="oc"></div></div>
+      <div class="opt" data-v="stress"><span class="oi">🧘</span><div class="ot"><h4>Reduce stress & anxiety</h4><p>Feel calmer and more grounded</p></div><div class="oc"></div></div>
+      <div class="opt" data-v="memory"><span class="oi">🧠</span><div class="ot"><h4>Boost my memory</h4><p>Remember more, forget less</p></div><div class="oc"></div></div>
+      <div class="opt" data-v="sleep"><span class="oi">🌙</span><div class="ot"><h4>Sleep better</h4><p>Fall asleep faster, wake refreshed</p></div><div class="oc"></div></div>
+      <div class="opt" data-v="learn"><span class="oi">⚡</span><div class="ot"><h4>Learn new things</h4><p>Expand my knowledge daily</p></div><div class="oc"></div></div>
+    </div>
+    <button class="btn" disabled onclick="go()">Continue</button>
+  </div>
+
+  <!-- S2: Fact Interstitial (dynamic based on goal) -->
+  <div class="sc" id="s2">
+    <div class="fc">
+      <div class="fe">🧠</div>
+      <div class="fs" id="f1s">87%</div>
+      <div class="ft" id="f1t">of adults say they wish they could improve their focus — yet only 12% actively train their brain.</div>
+    </div>
+    <div class="st">You're already ahead.</div>
+    <div class="ss">The fact that you're here puts you in the top percentile of people who actually do something about it.</div>
+    <button class="btn" onclick="go()">That's me — let's go</button>
+  </div>
+
+  <!-- S3: Multi-select improvements -->
+  <div class="sc" id="s3">
+    <div class="st">What would you like to improve?</div>
+    <div class="ss">Select all that apply — this helps us tailor your training across all 3 apps.</div>
+    <div class="opts" data-multi="1">
+      <div class="opt" data-v="wm"><span class="oi">💭</span><div class="ot"><h4>Working memory</h4></div><div class="ocm"></div></div>
+      <div class="opt" data-v="vc"><span class="oi">📝</span><div class="ot"><h4>Vocabulary & communication</h4></div><div class="ocm"></div></div>
+      <div class="opt" data-v="mm"><span class="oi">🔢</span><div class="ot"><h4>Mental math & reasoning</h4></div><div class="ocm"></div></div>
+      <div class="opt" data-v="md"><span class="oi">🧘</span><div class="ot"><h4>Meditation & mindfulness</h4></div><div class="ocm"></div></div>
+      <div class="opt" data-v="sl"><span class="oi">😴</span><div class="ot"><h4>Sleep quality</h4></div><div class="ocm"></div></div>
+      <div class="opt" data-v="gk"><span class="oi">🌍</span><div class="ot"><h4>General knowledge</h4></div><div class="ocm"></div></div>
+    </div>
+    <button class="btn" disabled onclick="go()">Continue</button>
+  </div>
+
+  <!-- S4: Fact #2 -->
+  <div class="sc" id="s4">
+    <div class="fc">
+      <div class="fe">💡</div>
+      <div class="fs">5 min/day</div>
+      <div class="ft">That's all it takes. Research shows short, consistent brain training sessions outperform long, infrequent ones by 3×.</div>
+    </div>
+    <div class="st">Small habits, big results.</div>
+    <div class="ss">Mind Unlimited is designed around sessions you can do in the time it takes to wait for your coffee.</div>
+    <button class="btn" onclick="go()">Continue</button>
+  </div>
+
+  <!-- S5: Training frequency -->
+  <div class="sc" id="s5">
+    <div class="st">How often do you currently train your mind?</div>
+    <div class="ss">No wrong answers — this helps calibrate your starting level.</div>
+    <div class="opts" data-single="1">
+      <div class="opt" data-v="daily"><span class="oi">🔥</span><div class="ot"><h4>Daily</h4><p>I already have a routine</p></div><div class="oc"></div></div>
+      <div class="opt" data-v="sometimes"><span class="oi">🌤️</span><div class="ot"><h4>A few times a week</h4><p>I try but could be more consistent</p></div><div class="oc"></div></div>
+      <div class="opt" data-v="rarely"><span class="oi">🌱</span><div class="ot"><h4>Rarely or never</h4><p>I'm just getting started</p></div><div class="oc"></div></div>
+    </div>
+    <button class="btn" disabled onclick="go()">Continue</button>
+  </div>
+
+  <!-- S6: Social Proof -->
+  <div class="sc" id="s6">
+    <div class="fc">
+      <div class="fe">🌎</div>
+      <div class="fs">50M+</div>
+      <div class="ft">people have trained with Elevate and Balance — from over 150 countries.</div>
+    </div>
+    <div class="pr">
+      <div class="pb"><span>🏆</span> Apple App of the Year</div>
+      <div class="pb"><span>⭐</span> Google Editors' Choice</div>
+    </div>
+    <div class="st">You're in great company.</div>
+    <div class="ss">Join millions who are already strengthening their minds every day.</div>
+    <button class="btn" onclick="go()">Continue</button>
+  </div>
+
+  <!-- S7: Age -->
+  <div class="sc" id="s7">
+    <div class="st">What's your age range?</div>
+    <div class="ss">We adjust difficulty and content recommendations based on cognitive stage.</div>
+    <div class="opts" data-single="1">
+      <div class="opt" data-v="18-24"><span class="oi"></span><div class="ot"><h4>18 – 24</h4></div><div class="oc"></div></div>
+      <div class="opt" data-v="25-34"><span class="oi"></span><div class="ot"><h4>25 – 34</h4></div><div class="oc"></div></div>
+      <div class="opt" data-v="35-44"><span class="oi"></span><div class="ot"><h4>35 – 44</h4></div><div class="oc"></div></div>
+      <div class="opt" data-v="45-54"><span class="oi"></span><div class="ot"><h4>45 – 54</h4></div><div class="oc"></div></div>
+      <div class="opt" data-v="55+"><span class="oi"></span><div class="ot"><h4>55+</h4></div><div class="oc"></div></div>
+    </div>
+    <button class="btn" disabled onclick="go()">Continue</button>
+  </div>
+
+  <!-- S8: Time preference -->
+  <div class="sc" id="s8">
+    <div class="st">When do you prefer to train?</div>
+    <div class="ss">We'll schedule reminders at your optimal time.</div>
+    <div class="opts" data-single="1">
+      <div class="opt" data-v="morning"><span class="oi">🌅</span><div class="ot"><h4>Morning</h4><p>Start the day sharp</p></div><div class="oc"></div></div>
+      <div class="opt" data-v="afternoon"><span class="oi">☀️</span><div class="ot"><h4>Afternoon</h4><p>Midday mental reset</p></div><div class="oc"></div></div>
+      <div class="opt" data-v="evening"><span class="oi">🌙</span><div class="ot"><h4>Evening</h4><p>Wind down and reflect</p></div><div class="oc"></div></div>
+    </div>
+    <button class="btn" disabled onclick="go()">Continue</button>
+  </div>
+
+  <!-- S9: Fact #3 + CTA to build plan -->
+  <div class="sc" id="s9">
+    <div class="fc">
+      <div class="fe">📊</div>
+      <div class="fs">93%</div>
+      <div class="ft">of Mind Unlimited members report feeling mentally stronger within just 2 weeks of daily use.</div>
+    </div>
+    <div class="st">Real results, fast.</div>
+    <div class="ss">And with 3 apps working together — brain training, meditation, and knowledge — you're covering all the bases.</div>
+    <button class="btn" onclick="go()">Build my plan</button>
+  </div>
+
+  <!-- S10: Loading / Analysis -->
+  <div class="sc" id="s10">
+    <div class="lw">
+      <div class="orb">🧠</div>
+      <div class="st">Building your personalized plan…</div>
+      <div class="ss" style="margin-bottom:16px">Analyzing your responses across all 3 apps.</div>
+      <div class="ls">
+        <div class="li" id="l1"><span class="lic">🎯</span><span class="lil">Mapping your goals to Elevate exercises…</span><div class="lsp" id="l1s"></div></div>
+        <div class="li" id="l2"><span class="lic">🧘</span><span class="lil">Selecting Balance meditations for you…</span><div class="lsp" id="l2s" style="display:none"></div></div>
+        <div class="li" id="l3"><span class="lic">⚡</span><span class="lil">Curating Spark content to your interests…</span><div class="lsp" id="l3s" style="display:none"></div></div>
+        <div class="li" id="l4"><span class="lic">📋</span><span class="lil">Generating your daily schedule…</span><div class="lsp" id="l4s" style="display:none"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S11: Scratch Card -->
+  <div class="sc" id="s11">
+    <div class="st">🎉 Your plan is ready!</div>
+    <div class="ss">Before we continue — we have something special for you.</div>
+    <div class="sz">
+      <div class="slb">🎁 Scratch to reveal your reward</div>
+      <div class="scw" onclick="reveal()">
+        <div class="srv"><span class="sco">MIND40</span></div>
+        <div class="sov" id="sov">Tap to scratch</div>
+      </div>
+      <div class="sh" id="shint">Tap to see what you've unlocked</div>
+      <div class="pa" id="pa">✅ Code auto-applied at checkout</div>
+    </div>
+    <button class="btn" id="sbtn" disabled onclick="go()">See my personalized plan</button>
+  </div>
+
+  <!-- S12: Plan Summary + Checkout CTA -->
+  <div class="sc" id="s12">
+    <div class="tb">
+      <span>⏳</span>
+      <span>Offer reserved for <strong id="timer">14:59</strong></span>
+    </div>
+    <div class="pc">
+      <div class="ph">
+        <h3>Your Mind Unlimited Plan</h3>
+        <p>Personalized for your goals</p>
+      </div>
+      <div class="pis">
+        <div class="pi"><div class="pic pic-e">🧠</div><div><strong>Elevate</strong> — Focus & memory training calibrated to your level</div></div>
+        <div class="pi"><div class="pic pic-b">🧘</div><div><strong>Balance</strong> — Personalized meditation sessions for stress relief</div></div>
+        <div class="pi"><div class="pic pic-s">⚡</div><div><strong>Spark</strong> — Daily learning puzzles matched to your interests</div></div>
+      </div>
+    </div>
+    <div class="prs">
+      <div class="prw">$99.99/year</div>
+      <div class="prn">$59.99<small>/year</small></div>
+      <div class="prp">That's just $4.99/mo — less than a single coffee ☕</div>
+    </div>
+    <button class="btn" onclick="checkout()" style="margin-bottom:10px">Start My Free Trial — $0.00 today</button>
+    <div style="text-align:center;font-size:12px;color:var(--dim);margin-bottom:8px">7 days free. Cancel anytime before your trial ends.</div>
+    <div class="tr">
+      <div class="ti"><span>🔒</span> 256-bit SSL</div>
+      <div class="ti"><span>💳</span> Stripe secured</div>
+      <div class="ti"><span>❌</span> Cancel in 2 taps</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- EXIT POPUP -->
+<div class="eo" id="eo">
+  <div class="em">
+    <div class="st">Wait — your plan is almost ready!</div>
+    <div class="ss">Are you sure you want to leave? Your personalized results won't be saved.</div>
+    <div class="ebs">
+      <button class="btn" onclick="ce()">Keep building my plan</button>
+      <button class="btn btn-dk" onclick="ce();document.getElementById('eo').remove()">I'll come back later</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let cur=1,tot=12;
+function up(){document.getElementById('pFill').style.width=(cur/tot*100)+'%';document.getElementById('stepCount').textContent=cur+' of '+tot}
+function go(){
+  const c=document.getElementById('s'+cur);c.classList.remove('on');c.style.display='none';
+  cur++;up();
+  const n=document.getElementById('s'+cur);n.style.display='flex';void n.offsetWidth;n.classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(cur===10)runLoad();
+}
+
+// Option selection
+document.querySelectorAll('.opts').forEach(g=>{
+  const single=g.dataset.single==='1';
+  g.querySelectorAll('.opt').forEach(o=>{
+    o.addEventListener('click',()=>{
+      if(single){g.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));o.classList.toggle('sel')}
+      else o.classList.toggle('sel');
+      const b=g.closest('.sc').querySelector('.btn');
+      if(b)b.disabled=!g.querySelector('.opt.sel');
+      if(single&&o.classList.contains('sel'))setTimeout(()=>go(),350);
+    });
+  });
+});
+
+// Dynamic facts
+document.querySelectorAll('#s1 .opt').forEach(o=>{
+  o.addEventListener('click',()=>setTimeout(()=>{
+    const v=document.querySelector('#s1 .opt.sel')?.dataset.v;
+    const f={
+      focus:{s:'87%',t:'of adults wish they could improve their focus — yet only 12% actively train their brain.'},
+      stress:{s:'77%',t:'of people experience stress that affects their physical health. Meditation can reduce cortisol by 23%.'},
+      memory:{s:'40%',t:'of what we learn is forgotten within 24 hours. Regular brain training can reverse this curve.'},
+      sleep:{s:'70M',t:'Americans suffer from chronic sleep issues. Guided meditation before bed reduces time to fall asleep by 50%.'},
+      learn:{s:'15 min',t:'of daily learning compounds to 91 hours/year — the equivalent of 2 full college courses.'}
+    }[v]||{s:'87%',t:'of adults wish they could improve their focus — yet only 12% actively train their brain.'};
+    document.getElementById('f1s').textContent=f.s;
+    document.getElementById('f1t').textContent=f.t;
+  },50));
+});
+
+// Loading sequence
+function runLoad(){
+  const st=[{e:'l1',s:'l1s',d:0,dur:2200},{e:'l2',s:'l2s',d:2200,dur:1800},{e:'l3',s:'l3s',d:4000,dur:1600},{e:'l4',s:'l4s',d:5600,dur:2000}];
+  st.forEach((s,i)=>{
+    setTimeout(()=>{
+      document.getElementById(s.e).classList.add('on');
+      document.getElementById(s.s).style.display='block';
+      if(i>0){const p=st[i-1];document.getElementById(p.e).classList.remove('on');document.getElementById(p.e).classList.add('dn');document.getElementById(p.s).outerHTML='<span class="lck">✓</span>'}
+    },s.d);
+  });
+  setTimeout(()=>{document.getElementById('l4').classList.remove('on');document.getElementById('l4').classList.add('dn');document.getElementById('l4s').outerHTML='<span class="lck">✓</span>';setTimeout(()=>go(),600)},7600);
+}
+
+// Scratch
+function reveal(){document.getElementById('sov').classList.add('rev');document.getElementById('shint').textContent='🎉 You unlocked 40% off!';document.getElementById('pa').classList.add('show');document.getElementById('sbtn').disabled=false}
+
+// Timer
+let ts=899;setInterval(()=>{if(ts<=0)return;ts--;const m=Math.floor(ts/60),s=ts%60;document.getElementById('timer').textContent=m+':'+(s<10?'0':'')+s},1000);
+
+// Checkout redirect
+function checkout(){window.location.href='https://start.themindcompany.com/'}
+
+// Exit intent
+let ex=false;document.addEventListener('mouseleave',e=>{if(e.clientY<10&&!ex&&cur>2&&cur<12){document.getElementById('eo').classList.add('show');ex=true}});
+function ce(){document.getElementById('eo').classList.remove('show')}
+
+up();
+</script>
+</body>
+</html>
