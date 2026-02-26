@@ -6,7 +6,7 @@ A single-page onboarding quiz for **Mind Unlimited** by The Mind Company. The fl
 
 ## Deployment
 
-Pushing to the `main` branch automatically deploys to GitHub Pages.
+Pushing to the `main` branch automatically deploys to GitHub Pages. No build step required.
 
 - **Live URL:** https://mindsnacks.github.io/marketing-files/
 - **Repo:** mindsnacks/marketing-files (redirected from meredithrosenbloom/onboarding)
@@ -14,22 +14,33 @@ Pushing to the `main` branch automatically deploys to GitHub Pages.
 ## Project Structure
 
 ```
-index.html          — Entire app (HTML + CSS + JS in one file)
+index.html                          — Entire app (HTML + CSS + JS in one file)
+CLAUDE.md                           — This file (project instructions)
+.gitignore                          — Ignores .idea/
 assets/
-  elevate-icon.png  — Elevate app icon
-  balance-icon.svg  — Balance app icon (inline SVG also used)
-  spark-icon.svg    — Spark app icon (inline SVG also used)
-  logo.svg          — The Mind Company / Mind Unlimited logo
-.gitignore          — Ignores .idea/
+  elevate-icon.png                  — Elevate app icon
+  balance-icon.svg                  — Balance app icon (inline SVG also used)
+  spark-icon.svg                    — Spark app icon (inline SVG also used)
+  logo.svg                          — The Mind Company / Mind Unlimited logo
+  elevate-app-preview.webm          — Elevate app demo video
+  balance-app-preview.webm          — Balance app demo video
+  spark-app-preview.webm            — Spark app demo video
+  fonts/
+    Graphik-Light.ttf               — Graphik 300
+    Graphik-Regular.ttf             — Graphik 400
+    Graphik-RegularItalic.ttf       — Graphik 400 italic
+    Graphik-Medium.ttf              — Graphik 500
+    Graphik-Semibold.ttf            — Graphik 600
+    Graphik-Bold.ttf                — Graphik 700
 ```
 
 ## Architecture
 
 Everything lives in `index.html` — no build tools, no frameworks. The file contains:
 
-- **CSS** (top): Custom properties for TMC brand colors, all component styles, mobile responsive breakpoints
-- **HTML** (middle): 15 screen divs (`#s1` through `#s15`), progress bar, exit modal, confetti container
-- **JS** (bottom): Navigation (`go()`), animated ring charts (`animateScreen()`), option selection with auto-advance, dynamic content based on user choices, loading sequence, gift reveal, pricing toggle, countdown timer
+- **CSS** (top): @font-face declarations for Graphik, CSS custom properties for TMC brand colors, all component styles, animations, mobile responsive breakpoints
+- **HTML** (middle): 15 screen divs (`#s1` through `#s15`), progress bar, exit modal, confetti container, ambient particles
+- **JS** (bottom): Navigation (`go()`), animated ring charts (`animateScreen()`), option selection with auto-advance and click ripple, dynamic content based on user choices, loading sequence, gift reveal, pricing toggle, countdown timer, ambient particle generator
 
 ## Screen Flow
 
@@ -40,10 +51,10 @@ Everything lives in `index.html` — no build tools, no frameworks. The file con
 | 3    | s3   | Interstitial | Dynamic fact based on goal selection |
 | 4    | s4   | Interstitial | TMC value proposition (3-app overview) |
 | 5    | s5   | Multi-select (Continue button) | Areas to improve |
-| 6    | s6   | App intro | Elevate (with dynamic "Recommended" badge) |
-| 7    | s7   | App intro | Balance (with dynamic "Recommended" badge) |
+| 6    | s6   | App intro | Elevate with video preview |
+| 7    | s7   | App intro | Balance with video preview |
 | 8    | s8   | Single-select (auto-advance) | Training frequency |
-| 9    | s9   | App intro | Spark (with dynamic "Recommended" badge) |
+| 9    | s9   | App intro | Spark with video preview |
 | 10   | s10  | Interstitial | Social proof + animated stat rings |
 | 11   | s11  | Single-select (auto-advance) | Time preference |
 | 12   | s12  | Interstitial | Outcomes + build plan CTA |
@@ -57,23 +68,42 @@ Everything lives in `index.html` — no build tools, no frameworks. The file con
 - **Multi-select screens** require a Continue button tap
 - **Dynamic facts** on s3 update based on goal chosen in s2
 - **Recommendation badges** on s6/s7/s9 appear based on multi-select answers in s5 (cognitive choices recommend Elevate, wellness choices recommend Balance, learning choices recommend Spark)
+- **App preview videos** autoplay muted and loop on app intro screens
 - **Animated ring charts** trigger when their screen becomes visible
 - **Loading sequence** (s13) runs a timed 4-step animation, then auto-advances to s14
 - **Exit intent** modal triggers on mouse leave (desktop) for steps 3-14
+- **Ambient particles** float in the background across all screens
 
-## Brand Colors
+## Brand Guidelines
+
+### Typography
+- **Graphik** (sans-serif) — Used everywhere. Brand typeface per The Mind Company guidelines.
+- Weights used: Light (300), Regular (400), Medium (500), Semibold (600), Bold (700)
+- Headlines: white (#FFFFFF), bold weight
+- Subtext/supporting copy: cyan/teal (#73D4DA) with reduced opacity, per brand "Type & Color" guidelines
+
+### Colors
 
 | Name   | Hex       | Usage |
 |--------|-----------|-------|
-| Blue   | `#2BA0FF` | Primary CTA, Elevate accent |
-| Cyan   | `#73D4DA` | Balance accent |
-| Green  | `#5EB91F` | Spark accent, success states |
-| Pink   | `#FC97B8` | Decorative |
-| Yellow | `#F2D427` | Gift code, badges |
+| Blue   | `#2BA0FF` | Primary CTA, Elevate accent, main interactive color |
+| Cyan   | `#73D4DA` | Balance accent, subtext/supporting copy color |
+| Green  | `#5EB91F` | Spark accent, success states, recommendation badges |
+| Pink   | `#FC97B8` | Decorative accents |
+| Yellow | `#F2D427` | Gift code reveal, "Best Value" badge |
 | Orange | `#C95710` | Timer urgency |
-| Purple | `#C8A9FC` | Decorative |
+| Purple | `#C8A9FC` | Decorative accents |
+| Black  | `#0A0A0B` | Background |
 
-## Fonts
+### Animations
 
-- **Fraunces** (serif) — Headlines, stat numbers
-- **Inter** (sans-serif) — Body text, buttons, labels
+The flow uses rich motion throughout to match the quality of the loading screen:
+- Progress bar shimmer sweep
+- Option selection: radial blue glow ripple from click point + checkmark bounce
+- CTA buttons: breathing glow pulse + periodic shine sweep
+- Fact card emoji: gentle floating bob
+- App video frames: pulsing blue glow
+- Gift box: wobble/shake to invite tapping
+- Free trial banner: shimmer sweep
+- Timer: opacity pulse for urgency
+- Background: 20 ambient floating colored particles
